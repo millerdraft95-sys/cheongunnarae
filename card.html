@@ -38,7 +38,7 @@ body{
   pointer-events:none;
 }
 .brand-row{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;
   margin-bottom:14px;
 }
 .brand-left{display:flex;align-items:center;gap:10px}
@@ -47,14 +47,16 @@ body{
   filter:drop-shadow(0 1px 1px rgba(255,255,255,.5));
 }
 .seal{
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  display:inline-flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;
   background:#b9382c;color:#fff;
   font-size:11px;font-weight:700;line-height:1.18;
   padding:4px 8px;border-radius:6px;
   letter-spacing:.5px;text-align:center;
   border:1px solid rgba(255,255,255,.35);
 }
+.seal span{display:block;white-space:nowrap}
 .badge{
+  margin-left:auto;
   font-size:11px;font-weight:700;
   background:#ffffff;color:#ea580c;
   padding:5px 10px;border-radius:999px;
