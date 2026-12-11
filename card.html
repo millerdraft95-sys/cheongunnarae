@@ -38,10 +38,10 @@ body{
   pointer-events:none;
 }
 .brand-row{
-  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;
-  margin-bottom:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:16px;
 }
-.brand-left{display:flex;align-items:center;gap:10px}
+.brand-meta{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .brand-logo{
   display:block;height:57px;width:auto;
   filter:drop-shadow(0 1px 1px rgba(255,255,255,.5));
@@ -56,7 +56,6 @@ body{
 }
 .seal span{display:block;white-space:nowrap}
 .badge{
-  margin-left:auto;
   font-size:11px;font-weight:700;
   background:#ffffff;color:#ea580c;
   padding:5px 10px;border-radius:999px;
@@ -130,11 +129,11 @@ body{
 <div class="card" id="card">
   <div class="hero">
     <div class="brand-row">
-      <div class="brand-left">
-        <img class="brand-logo" src="logo-mark.png" alt="청운나래">
+      <img class="brand-logo" src="logo-mark.png" alt="청운나래">
+      <div class="brand-meta">
         <span class="seal"><span>청운</span><span>농장</span></span>
+        <span class="badge">네이버 파워스토어</span>
       </div>
-      <span class="badge">네이버 파워스토어</span>
     </div>
     <p class="slogan">“맛있는 물이 건강을 만듭니다”</p>
     <p class="sub">50년 대를 이은 정성 · 직접 세척하고 정직하게 볶은 수제 한방차 &amp; 건강약재</p>
