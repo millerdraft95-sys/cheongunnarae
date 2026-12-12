@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>물품 구매 내역</title>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-sub: #EFECE5;
+    --ink: #1B1A17;
+    --ink-sub: #66635B;
+    --ink-muted: #999488;
+    --line: #E4DFD4;
+    --accent: #1B6B52;
+    --accent-soft: #E6F2EE;
+    --accent-ink: #FFFFFF;
+    --warn: #C53D2F;
+    --warn-soft: #FCECE9;
+    --shadow: 0 2px 10px rgba(27, 26, 23, 0.05);
+    --radius: 14px;
+    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1E1E1B;
+      --surface-sub: #272723;
+      --ink: #F2EFE9;
+      --ink-sub: #A9A49A;
+      --ink-muted: #747067;
+      --line: #2E2E29;
+      --accent: #38A883;
+      --accent-soft: #173329;
+      --accent-ink: #0E1915;
+      --warn: #E86B5E;
+      --warn-soft: #381D1A;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .title-wrap .sub {
+    font-size: 12px;
+    color: var(--ink-sub);
+    margin-top: 2px;
+  }
+
+  .month-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .month-nav button {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .month-nav button:active { background: var(--surface-sub); }
+
+  .month-label {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 6px;
+    min-width: 88px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 12px;
+  }
+
+  .summary-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-bottom: 4px;
+  }
+
+  .summary-amount {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-meta {
+    text-align: right;
+    font-size: 13px;
+    color: var(--ink-sub);
+  }
+
+  .summary-meta strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+  }
+
+  .summary-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .chip-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chip-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 780px) {
+    .main-grid {
+      grid-template-columns: 370px 1fr;
+      align-items: start;
+    }
+    .form-panel {
+      position: sticky;
+      top: 16px;
+    }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field.full { grid-column: 1 / -1; }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-sub);
+  }
+
+  .field input,
+  .field select,
+  .line-card input,
+  .line-card select {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .line-card input:focus,
+  .line-card select:focus {
+    border-color: var(--accent);
+  }
+
+  .mono {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Line items inside form */
+  .lines-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0 8px;
+  }
+
+  .lines-header span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+
+  .add-line-btn {
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .line-items-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .line-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .line-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .line-num {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    min-width: 18px;
+  }
+
+  .line-remove {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+  .line-remove:hover { color: var(--warn); }
+
+  .line-bottom {
+    display: grid;
+    grid-template-columns: 70px 72px 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .line-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    padding-top: 2px;
+  }
+
+  .line-sub strong {
+    font-family: var(--font-mono);
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+
+  .form-total-bar {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form-total-bar span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .form-total-bar strong {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--accent);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-primary:active { opacity: 0.9; transform: scale(0.99); }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-sub);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .list-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .search-input:focus { border-color: var(--accent); }
+
+  .ledger-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .entry-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .entry-head-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .entry-date {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    font-family: var(--font-mono);
+  }
+
+  .badge-vendor {
+    background: var(--surface-sub);
+    color: var(--ink);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .entry-amount {
+    font-family: var(--font-mono);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 0;
+    border-top: 1px dashed var(--line);
+  }
+
+  .entry-line-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .entry-line-name {
+    font-weight: 600;
+    word-break: keep-all;
+  }
+
+  .entry-line-detail {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    white-space: nowrap;
+    font-family: var(--font-mono);
+  }
+
+  .entry-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mini-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-sub);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .mini-btn.danger {
+    color: var(--warn);
+    border-color: transparent;
+    background: var(--warn-soft);
+  }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--ink-sub);
+  }
+
+  .empty-state strong {
+    display: block;
+    color: var(--ink);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .vendor-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .vendor-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .vendor-row:last-child { border-bottom: none; }
+  .vendor-row .v-amt {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fab-add {
+    position: fixed;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    border-radius: 999px;
+    padding: 13px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    cursor: pointer;
+    z-index: 20;
+    display: none;
+  }
+
+  @media (max-width: 779px) {
+    .fab-add { display: inline-flex; align-items: center; gap: 6px; }
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 30;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top-bar">
+    <div class="title-wrap">
+      <h1>물품 구매 내역</h1>
+      <div class="sub">날짜 · 거래처 · 품목 여러 건 · 합계 자동계산</div>
+    </div>
+    <div class="month-nav" aria-label="월 이동">
+      <button type="button" id="prevMonth" aria-label="이전 달">‹</button>
+      <span class="month-label" id="monthLabel"></span>
+      <button type="button" id="nextMonth" aria-label="다음 달">›</button>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div>
+      <div class="summary-label" id="summaryLabel">이번 달 합계</div>
+      <div class="summary-amount" id="summaryAmount">0원</div>
+    </div>
+    <div class="summary-meta">
+      <div>거래 <strong id="summaryCount">0</strong>건</div>
+      <div>품목 <strong id="summaryItems">0</strong>개</div>
+    </div>
+    <div class="summary-actions">
+      <button type="button" class="chip-btn" id="toggleAllBtn">전체 기간 보기</button>
+      <button type="button" class="chip-btn" id="toggleVendorBtn">거래처별 합계</button>
+      <a class="chip-btn" id="csvExportBtn" download="물품구매내역.csv" href="#">엑셀(CSV) 저장</a>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <section class="panel form-panel" id="formPanel">
+      <div class="panel-head">
+        <h2 id="formTitle">새 구매 내역</h2>
+        <span id="editBadge" style="display:none; font-size:12px; color:var(--accent); font-weight:700;">수정 중</span>
+      </div>
+      <form id="entryForm" autocomplete="off">
+        <div class="field-grid">
+          <div class="field">
+            <label for="fDate">날짜</label>
+            <input type="date" id="fDate" required>
+          </div>
+          <div class="field">
+            <label for="fVendor">거래처</label>
+            <input type="text" id="fVendor" list="vendorSuggestions" placeholder="예: 안동엿기름" required>
+            <datalist id="vendorSuggestions"></datalist>
+          </div>
+        </div>
+
+        <div class="lines-header">
+          <span>구매 품목 (<span id="lineCountLabel">1</span>개)</span>
+          <button type="button" class="add-line-btn" id="addLineBtn">+ 품목 추가</button>
+        </div>
+
+        <div class="line-items-wrap" id="lineItemsWrap"></div>
+
+        <div class="form-total-bar">
+          <span>합계 금액</span>
+          <strong id="formTotalDisplay">0원</strong>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="submitBtn">저장하기</button>
+          <button type="button" class="btn-ghost" id="cancelEditBtn" style="display:none;">취소</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <div class="vendor-box" id="vendorBox" style="display:none;"></div>
+      <div class="list-controls">
+        <input type="search" class="search-input" id="searchInput" placeholder="품목 또는 거래처 검색...">
+      </div>
+      <div class="ledger-list" id="ledgerList"></div>
+    </section>
+  </div>
+</div>
+
+<button type="button" class="fab-add" id="fabAdd">+ 내역 추가</button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const PREFIX = "item:";
+  const UNITS = ["kg", "근", "개", "박스", "봉", "팩", "g"];
+  let currentMonth = new Date().toISOString().slice(0, 7);
+  let showAll = false;
+  let showVendors = false;
+  let editingId = null;
+  let confirmDeleteId = null;
+  let draftLines = [newEmptyLine()];
+
+  const $ = (id) => document.getElementById(id);
+  const fDate = $("fDate");
+  const fVendor = $("fVendor");
+
+  function newEmptyLine() {
+    return { item: "", qty: "1", unit: "kg", unitPrice: "" };
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  fDate.value = todayStr();
+
+  function formatWon(n) {
+    return (Number(n) || 0).toLocaleString("ko-KR") + "원";
+  }
+
+  function parseNum(str) {
+    const cleaned = String(str || "").replace(/[^\d.]/g, "");
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeEntry(obj) {
+    if (!obj || !obj.date) return null;
+    if (Array.isArray(obj.items) && obj.items.length > 0) {
+      return obj;
+    }
+    if (obj.item) {
+      const qty = Number(obj.qty) || 1;
+      const amount = Number(obj.amount) || 0;
+      const unitPrice = obj.unitPrice != null ? Number(obj.unitPrice) : (qty ? Math.round(amount / qty) : 0);
+      return {
+        ...obj,
+        items: [{
+          item: obj.item,
+          qty,
+          unit: obj.unit || "kg",
+          unitPrice,
+          subtotal: amount
+        }]
+      };
+    }
+    return null;
+  }
+
+  function loadAllItems() {
+    const list = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(PREFIX)) continue;
+      try {
+        const norm = normalizeEntry(JSON.parse(localStorage.getItem(k)));
+        if (norm) list.push(norm);
+      } catch (e) {}
+    }
+    list.sort((a, b) => {
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return list;
+  }
+
+  function saveItem(obj) {
+    localStorage.setItem(PREFIX + obj.id, JSON.stringify(obj));
+  }
+
+  function removeItem(id) {
+    localStorage.removeItem(PREFIX + id);
+  }
+
+  function shiftMonth(ym, delta) {
+    const [y, m] = ym.split("-").map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function formatMonthLabel(ym) {
+    const [y, m] = ym.split("-");
+    return `${y}년 ${Number(m)}월`;
+  }
+
+  function calcDraftTotal() {
+    let total = 0;
+    for (const ln of draftLines) {
+      const q = parseNum(ln.qty);
+      const up = parseNum(ln.unitPrice);
+      total += Math.round(q * up);
+    }
+    $("formTotalDisplay").textContent = formatWon(total);
+    $("lineCountLabel").textContent = String(draftLines.length);
+  }
+
+  function renderDraftLines() {
+    const wrap = $("lineItemsWrap");
+    wrap.innerHTML = draftLines.map((ln, idx) => {
+      const q = parseNum(ln.qty);
+      const up = parseNum(ln.unitPrice);
+      const sub = Math.round(q * up);
+      return `
+        <div class="line-card" data-idx="${idx}">
+          <div class="line-top">
+            <span class="line-num">${idx + 1}.</span>
+            <input type="text" data-field="item" value="${escHtml(ln.item)}" placeholder="품목명 (예: 찰옥수수)" required>
+            ${draftLines.length > 1 ? `<button type="button" class="line-remove" data-remove="${idx}" aria-label="품목 삭제">×</button>` : ""}
+          </div>
+          <div class="line-bottom">
+            <input type="text" inputmode="decimal" class="mono" data-field="qty" value="${escHtml(ln.qty)}" placeholder="수량" required>
+            <select data-field="unit" aria-label="단위">
+              ${UNITS.map((u) => `<option value="${u}" ${ln.unit === u ? "selected" : ""}>${u}</option>`).join("")}
+            </select>
+            <input type="text" inputmode="numeric" class="mono" data-field="unitPrice" value="${escHtml(ln.unitPrice)}" placeholder="단위금액(원)" required>
+          </div>
+          <div class="line-sub">
+            <span>소계</span>
+            <strong class="line-subtotal">${formatWon(sub)}</strong>
+          </div>
+        </div>
+      `;
+    }).join("");
+    calcDraftTotal();
+  }
+
+  $("lineItemsWrap").addEventListener("input", (e) => {
+    const card = e.target.closest(".line-card");
+    if (!card) return;
+    const idx = Number(card.dataset.idx);
+    const field = e.target.dataset.field;
+    if (!field || !draftLines[idx]) return;
+
+    if (field === "unitPrice") {
+      const raw = e.target.value.replace(/[^\d]/g, "");
+      e.target.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
+    }
+    draftLines[idx][field] = e.target.value;
+
+    const q = parseNum(draftLines[idx].qty);
+    const up = parseNum(draftLines[idx].unitPrice);
+    card.querySelector(".line-subtotal").textContent = formatWon(Math.round(q * up));
+    calcDraftTotal();
+  });
+
+  $("lineItemsWrap").addEventListener("change", (e) => {
+    const card = e.target.closest(".line-card");
+    if (!card) return;
+    const idx = Number(card.dataset.idx);
+    const field = e.target.dataset.field;
+    if (field === "unit" && draftLines[idx]) {
+      draftLines[idx].unit = e.target.value;
+    }
+  });
+
+  $("lineItemsWrap").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-remove]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.remove);
+    if (draftLines.length > 1) {
+      draftLines.splice(idx, 1);
+      renderDraftLines();
+    }
+  });
+
+  $("addLineBtn").addEventListener("click", () => {
+    draftLines.push(newEmptyLine());
+    renderDraftLines();
+    const cards = $("lineItemsWrap").querySelectorAll(".line-card");
+    const lastInput = cards[cards.length - 1]?.querySelector('input[data-field="item"]');
+    if (lastInput) lastInput.focus();
+  });
+
+  function render() {
+    const all = loadAllItems();
+
+    const vendors = [...new Set(all.map((x) => x.vendor).filter(Boolean))];
+    $("vendorSuggestions").innerHTML = vendors.map((v) => `<option value="${escHtml(v)}">`).join("");
+
+    $("monthLabel").textContent = showAll ? "전체 기간" : formatMonthLabel(currentMonth);
+    $("toggleAllBtn").classList.toggle("active", showAll);
+    $("toggleVendorBtn").classList.toggle("active", showVendors);
+
+    const q = $("searchInput").value.trim().toLowerCase();
+    const filtered = all.filter((x) => {
+      if (!showAll && !x.date.startsWith(currentMonth)) return false;
+      if (q) {
+        const names = x.items.map((it) => it.item).join(" ");
+        const hay = `${names} ${x.vendor}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const totalAmt = filtered.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const totalLineCount = filtered.reduce((s, x) => s + x.items.length, 0);
+
+    $("summaryLabel").textContent = showAll
+      ? (q ? "검색 결과 합계" : "전체 기간 합계")
+      : `${formatMonthLabel(currentMonth)} 합계`;
+    $("summaryAmount").textContent = formatWon(totalAmt);
+    $("summaryCount").textContent = filtered.length.toLocaleString("ko-KR");
+    $("summaryItems").textContent = totalLineCount.toLocaleString("ko-KR");
+
+    const vBox = $("vendorBox");
+    if (showVendors && filtered.length > 0) {
+      const map = new Map();
+      for (const x of filtered) {
+        const key = x.vendor || "(미지정)";
+        const prev = map.get(key) || { count: 0, amt: 0 };
+        prev.count += 1;
+        prev.amt += Number(x.amount) || 0;
+        map.set(key, prev);
+      }
+      const rows = [...map.entries()].sort((a, b) => b[1].amt - a[1].amt);
+      vBox.style.display = "block";
+      vBox.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--ink-sub);margin-bottom:6px;">거래처별 합계</div>` +
+        rows.map(([v, info]) =>
+          `<div class="vendor-row"><span>${escHtml(v)} <small style="color:var(--ink-muted)">(${info.count}건)</small></span><span class="v-amt">${formatWon(info.amt)}</span></div>`
+        ).join("");
+    } else {
+      vBox.style.display = "none";
+      vBox.innerHTML = "";
+    }
+
+    const listEl = $("ledgerList");
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state"><strong>${q ? "검색 결과가 없어요" : "등록된 구매 내역이 없어요"}</strong><span>${q ? "다른 품목이나 거래처 이름으로 찾아보세요." : "위 입력칸에서 날짜와 거래처, 품목을 적어 저장해 보세요."}</span></div>`;
+    } else {
+      listEl.innerHTML = filtered.map((x) => {
+        const isDel = confirmDeleteId === x.id;
+        return `
+          <article class="entry-card">
+            <div class="entry-head">
+              <div class="entry-head-left">
+                <span class="entry-date">${escHtml(x.date)}</span>
+                <span class="badge-vendor">${escHtml(x.vendor || "-")}</span>
+              </div>
+              <div class="entry-amount">${formatWon(x.amount)}</div>
+            </div>
+            <div class="entry-lines">
+              ${x.items.map((it) => `
+                <div class="entry-line-row">
+                  <span class="entry-line-name">${escHtml(it.item)}</span>
+                  <span class="entry-line-detail">${escHtml(String(it.qty))}${escHtml(it.unit || "개")} × ${formatWon(it.unitPrice)} = ${formatWon(it.subtotal)}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div class="entry-actions">
+              <button type="button" class="mini-btn" data-edit="${escHtml(x.id)}">수정</button>
+              ${isDel
+                ? `<button type="button" class="mini-btn danger" data-confirm-del="${escHtml(x.id)}">정말 삭제</button>
+                   <button type="button" class="mini-btn" data-cancel-del="1">취소</button>`
+                : `<button type="button" class="mini-btn" data-del="${escHtml(x.id)}">삭제</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    const header = "\uFEFF날짜,거래처,품목,수량,단위,단위금액,금액,전표합계\n";
+    const rowsCsv = [];
+    for (const x of filtered) {
+      for (const it of x.items) {
+        const cells = [x.date, x.vendor, it.item, it.qty, it.unit || "", it.unitPrice ?? "", it.subtotal ?? "", x.amount]
+          .map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`);
+        rowsCsv.push(cells.join(","));
+      }
+    }
+    const blob = new Blob([header + rowsCsv.join("\n")], { type: "text/csv;charset=utf-8;" });
+    if (window._csvUrl) URL.revokeObjectURL(window._csvUrl);
+    window._csvUrl = URL.createObjectURL(blob);
+    const exportBtn = $("csvExportBtn");
+    exportBtn.href = window._csvUrl;
+    exportBtn.download = showAll ? "물품구매내역-전체.csv" : `물품구매내역-${currentMonth}.csv`;
+  }
+
+  function resetForm() {
+    editingId = null;
+    $("formTitle").textContent = "새 구매 내역";
+    $("editBadge").style.display = "none";
+    $("submitBtn").textContent = "저장하기";
+    $("cancelEditBtn").style.display = "none";
+    fVendor.value = "";
+    draftLines = [newEmptyLine()];
+    renderDraftLines();
+  }
+
+  $("entryForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const date = fDate.value || todayStr();
+    const vendor = fVendor.value.trim();
+    if (!vendor) return;
+
+    const items = [];
+    let totalAmount = 0;
+    for (const ln of draftLines) {
+      const item = ln.item.trim();
+      if (!item) continue;
+      const qty = parseNum(ln.qty) || 1;
+      const unit = ln.unit || "kg";
+      const unitPrice = Math.round(parseNum(ln.unitPrice));
+      const subtotal = Math.round(qty * unitPrice);
+      totalAmount += subtotal;
+      items.push({ item, qty, unit, unitPrice, subtotal });
+    }
+    if (items.length === 0) return;
+
+    const id = editingId || (Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+    const obj = {
+      id,
+      date,
+      vendor,
+      items,
+      amount: totalAmount,
+      createdAt: Date.now()
+    };
+    saveItem(obj);
+
+    if (!showAll && date.slice(0, 7) !== currentMonth) {
+      currentMonth = date.slice(0, 7);
+    }
+
+    showToast(editingId ? "내역을 수정했어요" : "구매 내역을 저장했어요");
+    resetForm();
+    render();
+  });
+
+  $("cancelEditBtn").addEventListener("click", resetForm);
+
+  $("ledgerList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.dataset.edit) {
+      const raw = localStorage.getItem(PREFIX + btn.dataset.edit);
+      if (!raw) return;
+      const obj = normalizeEntry(JSON.parse(raw));
+      if (!obj) return;
+      editingId = obj.id;
+      fDate.value = obj.date;
+      fVendor.value = obj.vendor || "";
+      draftLines = obj.items.map((it) => ({
+        item: it.item,
+        qty: String(it.qty),
+        unit: it.unit || "kg",
+        unitPrice: it.unitPrice ? Number(it.unitPrice).toLocaleString("ko-KR") : ""
+      }));
+      renderDraftLines();
+      $("formTitle").textContent = "내역 수정";
+      $("editBadge").style.display = "inline";
+      $("submitBtn").textContent = "수정 완료";
+      $("cancelEditBtn").style.display = "inline-block";
+      $("formPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (btn.dataset.del) {
+      confirmDeleteId = btn.dataset.del;
+      render();
+      return;
+    }
+    if (btn.dataset.cancelDel) {
+      confirmDeleteId = null;
+      render();
+      return;
+    }
+    if (btn.dataset.confirmDel) {
+      removeItem(btn.dataset.confirmDel);
+      if (editingId === btn.dataset.confirmDel) resetForm();
+      confirmDeleteId = null;
+      showToast("삭제했어요");
+      render();
+    }
+  });
+
+  $("prevMonth").addEventListener("click", () => {
+    showAll = false;
+    currentMonth = shiftMonth(currentMonth, -1);
+    render();
+  });
+
+  $("nextMonth").addEventListener("click", () => {
+    showAll = false;
+    currentMonth = shiftMonth(currentMonth, 1);
+    render();
+  });
+
+  $("toggleAllBtn").addEventListener("click", () => {
+    showAll = !showAll;
+    render();
+  });
+
+  $("toggleVendorBtn").addEventListener("click", () => {
+    showVendors = !showVendors;
+    render();
+  });
+
+  $("searchInput").addEventListener("input", render);
+
+  $("fabAdd").addEventListener("click", () => {
+    $("formPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => fVendor.focus(), 250);
+  });
+
+  renderDraftLines();
+  render();
+})();
+</script>
+</body>
+</html>
