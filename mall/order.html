@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문서 — 청운나래</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="order">
+
+<div class="notice-bar">
+  <div class="wrap">
+    <span>35,000원 이상 구매 시 무료배송</span>
+    <span class="dot">·</span>
+    <span>주문 후 소량씩 볶아 보냅니다</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">청운나래<span class="seal"></span></span>
+      <span class="tag">자연의 지혜를 담은 건강한 차</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html#brand">브랜드 소개</a>
+      <a href="products.html">상품</a>
+      <a href="index.html#subscribe">정기구독</a>
+      <a href="index.html#reviews">후기</a>
+      <a href="index.html#help">고객센터</a>
+    </nav>
+    <div class="header-tools">
+      <a class="cart-link" href="cart.html">장바구니 <span class="count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">홈</a> · <a href="cart.html">장바구니</a> · 주문서</p>
+    <h1>주문서</h1>
+    <p>받으실 분 정보를 확인해 주세요. 결제 단계로 넘어가기 전에 주문 내용을 한 번 더 확인합니다.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="wrap">
+    <div id="order-main">
+    <form id="order-form" class="order-layout" novalidate>
+      <div>
+        <div class="form-card">
+          <h2>주문하시는 분</h2>
+          <p class="hint">주문 확인을 위해 연락드릴 수 있는 정보를 적어 주세요.</p>
+          <div class="field two">
+            <div class="field" style="margin-bottom:0">
+              <label for="orderer_name">이름<span class="req">*</span></label>
+              <input id="orderer_name" name="orderer_name" type="text" autocomplete="name" placeholder="홍길동">
+              <p class="field-error">이름을 입력해 주세요.</p>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="orderer_phone">연락처<span class="req">*</span></label>
+              <input id="orderer_phone" name="orderer_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+              <p class="field-error">연락처를 입력해 주세요.</p>
+            </div>
+          </div>
+          <div class="field" style="margin-top:16px;margin-bottom:0">
+            <label for="orderer_email">이메일 (선택)</label>
+            <input id="orderer_email" name="orderer_email" type="email" inputmode="email" autocomplete="email" placeholder="주문 확인 메일을 받으실 주소">
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>받으시는 분</h2>
+          <p class="hint">배송지와 연락처를 정확히 적어 주세요.</p>
+          <div class="field two">
+            <div class="field" style="margin-bottom:0">
+              <label for="receiver_name">받는 분 이름<span class="req">*</span></label>
+              <input id="receiver_name" name="receiver_name" type="text" placeholder="받는 분">
+              <p class="field-error">받는 분 이름을 입력해 주세요.</p>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="receiver_phone">받는 분 연락처<span class="req">*</span></label>
+              <input id="receiver_phone" name="receiver_phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+              <p class="field-error">연락처를 입력해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label for="postcode">우편번호<span class="req">*</span></label>
+            <div class="addr-row">
+              <input id="postcode" name="postcode" type="text" inputmode="numeric" placeholder="우편번호">
+              <button class="btn btn-quiet" type="button" style="min-height:46px">주소 검색</button>
+            </div>
+            <p class="field-error">우편번호를 입력해 주세요.</p>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:6px">주소 검색 연동은 준비 중입니다. 이 화면에서는 직접 입력합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="addr">주소<span class="req">*</span></label>
+            <input id="addr" name="addr" type="text" placeholder="도로명 또는 지번 주소">
+            <p class="field-error">주소를 입력해 주세요.</p>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="addr_detail">상세 주소<span class="req">*</span></label>
+            <input id="addr_detail" name="addr_detail" type="text" placeholder="동·호수, 건물명">
+            <p class="field-error">상세 주소를 입력해 주세요.</p>
+          </div>
+
+          <div class="field" style="margin-top:16px;margin-bottom:0">
+            <label for="memo">배송 메모</label>
+            <textarea id="memo" name="memo" placeholder="예) 부재 시 문 앞에 놓아 주세요"></textarea>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>결제 수단</h2>
+          <p class="hint">결제 연동 전이라 실제 결제는 이루어지지 않습니다.</p>
+          <div class="pay-methods">
+            <label><input type="radio" name="pay_method" value="card" checked> 신용·체크카드</label>
+            <label><input type="radio" name="pay_method" value="transfer"> 계좌이체</label>
+            <label><input type="radio" name="pay_method" value="vbank"> 무통장 입금</label>
+            <label><input type="radio" name="pay_method" value="kakao"> 간편결제</label>
+          </div>
+        </div>
+
+        <div class="form-card" style="margin-bottom:0">
+          <h2>약관 동의</h2>
+          <p class="hint">주문을 위해 아래 내용에 동의해 주세요.</p>
+          <label class="inline-check" id="agree-box">
+            <input type="checkbox" name="agree_privacy">
+            <span>개인정보 수집·이용에 동의합니다. (필수) 주문 처리와 배송을 위해 이름, 연락처, 주소를 수집하며, 배송 완료 후 일정 기간 보관합니다.</span>
+          </label>
+          <p id="agree-error" style="display:none;color:#A9542F;font-size:12px;margin-top:8px">개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+
+        <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-quiet" href="cart.html">장바구니로 돌아가기</a>
+        </div>
+      </div>
+
+      <aside class="summary order-summary" id="order-summary"><!-- app.js --></aside>
+    </form>
+
+    <div style="margin-top:10px;display:flex;justify-content:flex-end">
+      <button class="btn btn-primary btn-lg" type="submit" form="order-form" style="min-width:220px">결제하기</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="mark">청운나래</span>
+          <span class="tag">자연의 지혜를 담은 건강한 차</span>
+        </a>
+        <p class="footer-note">좋은 원물을 고르는 일부터 보내는 날까지, 손을 거치지 않은 단계가 없습니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>쇼핑</h4>
+        <ul>
+          <li><a href="products.html">전체 상품</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+          <li><a href="index.html#subscribe">정기구독 (준비 중)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>안내</h4>
+        <ul>
+          <li><a href="index.html#brand">브랜드 소개</a></li>
+          <li><a href="index.html#reviews">구매 후기</a></li>
+          <li><a href="index.html#help">배송·교환 안내</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="todo">
+        상호 청운농장 · 대표 임종윤 · 사업자등록번호 476-46-00850 · 통신판매업신고 제2026-경기양주-1204호 ·
+        주소 경기도 양주시 광적면 백은로 270, 2동 1층 · 고객센터 <a href="tel:01085565061">010-8556-5061</a>
+      </span>
+      <span>© 2026 청운나래. 1차 시안 (로컬 미리보기용)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
