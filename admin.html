@@ -183,13 +183,14 @@ p{margin:0}
   border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:9px;box-shadow:0 -8px 22px rgba(36,31,26,.07);
 }
-.bstat{font-size:11.5px;color:var(--muted);line-height:1.25;flex:0 0 auto}
-.bstat b{display:block;font-size:18px;color:var(--green);font-weight:600;letter-spacing:-.02em}
+.bstat{font-size:12px;color:var(--muted);line-height:1.2;flex:0 0 auto}
+.bstat .cnt{white-space:nowrap}
+.bstat b{font-size:15px;color:var(--green);font-weight:600;margin:0 1px;letter-spacing:-.02em}
 .bstat b.zero{color:var(--muted);font-weight:400}
-.bstat .mode{display:block;font-size:10.5px;color:var(--warn);margin-top:1px}
-.bact{margin-left:auto;display:flex;gap:7px;align-items:center}
-.bact .btn{padding:11px 12px;font-size:13.5px}
-.bact .btn.primary{padding:11px 14px;font-weight:600}
+.bstat .mode{display:block;font-size:10px;color:var(--warn);margin-top:1px;white-space:nowrap;letter-spacing:0}
+.bact{margin-left:auto;display:flex;gap:6px;align-items:center;min-width:0}
+.bact .btn{padding:11px 10px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.bact .btn.primary{padding:11px 12px;font-weight:600}
 
 /* ---------- 토스트 ---------- */
 #toast{
@@ -294,8 +295,7 @@ p{margin:0}
 
 <div class="bottombar">
   <div class="bstat">
-    <b id="stat-count" class="zero">0</b>
-    종 수정됨
+    <span class="cnt">수정 <b id="stat-count" class="zero">0</b>종</span>
     <span class="mode" id="mode-note" hidden>미리보기 모드</span>
   </div>
   <div class="bact">
@@ -463,7 +463,7 @@ p{margin:0}
         '<label class="field price"><span>판매가</span>' +
           '<input type="text" inputmode="numeric" data-optfield="price" value="' + Number(o.price || 0) + '"><b>원</b></label>' +
         '<label class="field price"><span>정가</span>' +
-          '<input type="text" inputmode="numeric" data-optfield="listPrice" value="' + Number(o.listPrice || 0) + '"><b>원</b></label>' +
+          '<input type="text" inputmode="numeric" data-optfield="listPrice" value="' + (o.listPrice ? Number(o.listPrice) : '') + '"><b>원</b></label>' +
       '</div>';
   }
 
@@ -495,7 +495,7 @@ p{margin:0}
           '<label class="field"><span>판매가</span>' +
             '<input type="text" inputmode="numeric" data-field="price" value="' + Number(p.price || 0) + '" aria-label="판매가"><b>원</b></label>' +
           '<label class="field"><span>정가 (할인 전)</span>' +
-            '<input type="text" inputmode="numeric" data-field="listPrice" value="' + Number(p.listPrice || 0) + '" aria-label="정가"><b>원</b></label>' +
+            '<input type="text" inputmode="numeric" data-field="listPrice" value="' + (p.listPrice ? Number(p.listPrice) : '') + '" aria-label="정가"><b>원</b></label>' +
         '</div>' +
         '<div class="warnline' + warn + '">정가가 판매가보다 낮습니다. 할인 표시가 사라집니다.</div>' +
         '<label class="full"><span>한 줄 설명</span>' +
@@ -549,7 +549,7 @@ p{margin:0}
     if (sv) sv.disabled = busy;
     var note = $('#mode-note');
     if (note) {
-      if (!token) { note.hidden = false; note.textContent = '미리보기 모드 — 저장 불가'; }
+      if (!token) { note.hidden = false; note.textContent = '미리보기 모드'; }
       else { note.hidden = true; }
     }
   }
