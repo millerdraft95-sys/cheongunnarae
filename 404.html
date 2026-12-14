@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>청운나래 · 페이지를 찾을 수 없습니다</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+ background:#f6fbf9;color:#14201a;
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ text-align:center;padding:24px;}
+.box{max-width:420px;}
+h1{font-size:18px;margin:0 0 8px;}
+p{margin:8px 0;color:#4f6a5d;}
+a{display:inline-block;margin:6px 4px 0;padding:10px 16px;border-radius:10px;
+ background:#0a6b47;color:#fff;text-decoration:none;font-size:14px;}
+a.sub{background:#e8f4ee;color:#0a6b47;}
+</style>
+<script>
+(function(){
+  // 예전 /mall/ 경로(북마크)는 새 위치로 넘긴다.
+  var p = location.pathname;
+  var i = p.lastIndexOf('/mall/');
+  if (i !== -1) {
+    location.replace(p.slice(0, i) + '/' + p.slice(i + 6) + location.search + location.hash);
+  }
+})();
+</script>
+</head>
+<body>
+<div class="box">
+  <h1>페이지를 찾을 수 없습니다</h1>
+  <p>주소가 바뀌었거나 삭제된 페이지입니다.</p>
+  <p><a href="/">청운나래 쇼핑몰</a><a class="sub" href="/products.html">상품 보기</a><a class="sub" href="/price/">가격표</a></p>
+</div>
+</body></html>
