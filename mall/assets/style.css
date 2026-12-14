@@ -557,15 +557,14 @@ ul{margin:0;padding:0;list-style:none}
 .doc p{font-size:13.8px;line-height:1.95;color:#3f3a32;margin:0 0 10px}
 .doc p.doc-src{font-size:12.2px;color:var(--muted);margin-top:-4px;margin-bottom:14px}
 .doc ol,.doc ul{margin:0 0 12px}
-.doc ol{counter-reset:li;list-style:none}
+.doc ol{list-style:decimal outside;padding-left:24px}
 .doc ol > li{
-  position:relative;padding-left:21px;margin-bottom:6px;
+  padding-left:2px;margin-bottom:6px;
   font-size:13.8px;line-height:1.95;color:#3f3a32;
 }
-.doc ol > li::before{
-  counter-increment:li;content:counter(li) ".";
-  position:absolute;left:0;top:0;color:var(--gold);font-size:12.6px;
-}
+.doc ol > li::marker{color:var(--gold);font-size:12.6px}
+.doc ol ol{list-style-type:lower-alpha;padding-left:22px;margin-top:6px}
+.doc ol ol > li::marker{font-size:12.4px}
 .doc ul{list-style:none}
 .doc ul > li{
   position:relative;padding-left:13px;margin-bottom:6px;
