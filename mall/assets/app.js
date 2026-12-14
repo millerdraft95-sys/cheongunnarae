@@ -3002,6 +3002,10 @@
         mark(el, bad);
         if (bad) ok = false;
       });
+      var agreeTerms = form.elements['agree_terms'];
+      var termsErr = document.getElementById('terms-error');
+      if (agreeTerms && !agreeTerms.checked) { if (termsErr) termsErr.style.display = 'block'; ok = false; }
+      else { if (termsErr) termsErr.style.display = 'none'; }
       var agree = form.elements['agree_privacy'];
       var agreeErr = document.getElementById('agree-error');
       if (!agree.checked) { if (agreeErr) agreeErr.style.display = 'block'; ok = false; }
