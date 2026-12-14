@@ -18,8 +18,9 @@
   .postcode-body>iframe,.postcode-body>div{display:block;width:100%!important;height:100%!important;border:0}
   .postcode-note{margin-top:6px;font-size:11.5px;color:var(--muted)}
   @media (max-width:600px){
-    .postcode-modal{padding:0}
-    .postcode-panel{max-width:none;height:100%;border-radius:0}
+    .postcode-modal{padding:0;align-items:flex-start}
+    .postcode-panel{max-width:none;width:100%;height:auto;max-height:100%;border-radius:0}
+    .postcode-body{flex:0 0 auto;height:540px;height:min(540px,calc(100dvh - 110px))}
   }
 </style>
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
