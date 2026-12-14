@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문서 — 청운나래</title>
 <link rel="stylesheet" href="assets/style.css">
+<style>
+  /* 카카오(다음) 우편번호 검색 — 페이지 내 모달 */
+  .postcode-modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,17,14,.55)}
+  .postcode-modal[hidden]{display:none}
+  .postcode-panel{display:flex;flex-direction:column;width:100%;max-width:520px;height:min(560px,100%);overflow:hidden;background:var(--paper);border-radius:var(--radius);box-shadow:0 18px 48px rgba(0,0,0,.28)}
+  .postcode-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px 11px 18px;border-bottom:1px solid var(--line);background:var(--cream)}
+  .postcode-head strong{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:-0.01em;color:var(--green)}
+  .postcode-close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;background:none;font-size:22px;line-height:1;color:var(--muted)}
+  .postcode-close:hover{background:rgba(28,58,40,.07);color:var(--ink)}
+  .postcode-body{position:relative;flex:1;min-height:0}
+  .postcode-body>iframe,.postcode-body>div{display:block;width:100%!important;height:100%!important;border:0}
+  .postcode-note{margin-top:6px;font-size:11.5px;color:var(--muted)}
+  @media (max-width:600px){
+    .postcode-modal{padding:0}
+    .postcode-panel{max-width:none;height:100%;border-radius:0}
+  }
+</style>
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 </head>
 <body data-page="order">
 
@@ -90,10 +108,10 @@
             <label for="postcode">우편번호<span class="req">*</span></label>
             <div class="addr-row">
               <input id="postcode" name="postcode" type="text" inputmode="numeric" placeholder="우편번호">
-              <button class="btn btn-quiet" type="button" style="min-height:46px">주소 검색</button>
+              <button class="btn btn-quiet" type="button" id="btn-postcode" style="min-height:46px">주소 검색</button>
             </div>
             <p class="field-error">우편번호를 입력해 주세요.</p>
-            <p style="font-size:11.5px;color:var(--muted);margin-top:6px">주소 검색 연동은 준비 중입니다. 이 화면에서는 직접 입력합니다.</p>
+            <p class="postcode-note" id="postcode-note" hidden>주소 검색을 불러오지 못했습니다. 우편번호와 주소를 직접 입력해 주세요.</p>
           </div>
 
           <div class="field">
@@ -209,6 +227,90 @@
   </div>
 </footer>
 
+<div class="postcode-modal" id="postcode-modal" role="dialog" aria-modal="true" aria-label="우편번호 검색" hidden>
+  <div class="postcode-panel" role="document">
+    <div class="postcode-head">
+      <strong>우편번호 검색</strong>
+      <button class="postcode-close" type="button" id="postcode-close" aria-label="주소 검색 닫기">&times;</button>
+    </div>
+    <div class="postcode-body" id="postcode-embed"></div>
+  </div>
+</div>
+
 <script src="assets/app.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('btn-postcode');
+  var modal = document.getElementById('postcode-modal');
+  var host = document.getElementById('postcode-embed');
+  var closeBtn = document.getElementById('postcode-close');
+  var note = document.getElementById('postcode-note');
+  if (!btn || !modal || !host) return;
+
+  var embed = null;
+
+  function setValue(id, value) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.value = value;
+    var field = el.closest ? el.closest('.field') : null;
+    if (field && el.value.trim()) field.classList.remove('has-error');
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    btn.focus();
+  }
+
+  function onComplete(data) {
+    var addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+    if (!addr) addr = data.roadAddress || data.jibunAddress || data.address || '';
+
+    var extra = '';
+    if (data.userSelectedType === 'R') {
+      if (data.bname && /[동로가]$/.test(data.bname)) extra += data.bname;
+      if (data.buildingName) extra += (extra ? ', ' : '') + data.buildingName;
+    }
+    if (extra) addr += ' (' + extra + ')';
+
+    setValue('postcode', data.zonecode || '');
+    setValue('addr', addr);
+
+    closeModal();
+
+    var detail = document.getElementById('addr_detail');
+    if (detail) detail.focus();
+  }
+
+  function openModal() {
+    if (!(window.daum && window.daum.Postcode)) {
+      if (note) note.hidden = false;
+      return;
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    if (!embed) {
+      embed = new window.daum.Postcode({
+        oncomplete: onComplete,
+        width: '100%',
+        height: '100%',
+        animation: false
+      });
+      embed.embed(host);
+    }
+  }
+
+  btn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+})();
+</script>
 </body>
 </html>
