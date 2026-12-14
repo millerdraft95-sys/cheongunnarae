@@ -10,7 +10,7 @@
   var SHIPPING_FEE = 3000;
   var FREE_FROM = 35000;
 
-  var PRODUCTS = [
+        var PRODUCTS = [
   {
     "id": "baeksuk",
     "storeNo": 3829952823,
@@ -54,7 +54,8 @@
     "listPrice": 14700,
     "img": "assets/img/p13411373078-1.png",
     "gallery": [
-      "assets/img/p13411373078-1.png"
+      "assets/img/p13411373078-1.png",
+      "assets/img/p13822791734-1.png"
     ],
     "badge": "",
     "tagline": "갓 구워 고소한 차 고명",
@@ -66,120 +67,33 @@
     ],
     "soldOut": false,
     "storeCat": "쌍화차",
-    "options": [],
-    "groupName": ""
-  },
-  {
-    "id": "p12757012837",
-    "storeNo": 12757012837,
-    "prodNo": 12699794554,
-    "name": "쌍화차 재료 1100g 대용량",
-    "storeName": "국산 쌍화차 재료 1100g 전통 한방차 대용량",
-    "cat": "쌍화차재료",
-    "weight": "1,100g",
-    "price": 38900,
-    "listPrice": 44000,
-    "img": "assets/img/p12699794554-1.png",
-    "gallery": [
-      "assets/img/p12699794554-1.png"
-    ],
-    "badge": "",
-    "tagline": "집에서 끓이는 진한 쌍화차 한 팩",
-    "desc": "계피를 제외한 약재를 국내산으로 준비한 10가지 구성입니다. 한 팩을 물에 넣고 끓이면 됩니다.",
-    "origin": "국산(계피·감초 제외)",
-    "keep": "서늘한 곳에 보관하고, 개봉 후에는 밀봉해 냉장 보관",
-    "detail": [
-      "assets/img/p12699794554-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "쌍화차",
     "options": [
       {
-        "id": "ssanghwa80",
-        "label": "80g",
-        "price": 5900,
-        "meta": "5,900원",
-        "soldOut": false
+        "id": "p13884550573",
+        "label": "100g",
+        "price": 4900,
+        "listPrice": 5500,
+        "meta": "4,900원",
+        "soldOut": false,
+        "name": "쌍화차 고명 100g",
+        "img": "assets/img/p13822791734-1.png",
+        "storeNo": 13884550573,
+        "prodNo": 13822791734
       },
       {
-        "id": "ssanghwa150",
-        "label": "150g",
-        "price": 9900,
-        "meta": "9,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p12757012837",
-        "label": "1,100g",
-        "price": 38900,
-        "meta": "38,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p7731941273",
-        "label": "4팩",
-        "price": 36900,
-        "meta": "36,900원",
-        "soldOut": false
+        "id": "p13470488411",
+        "label": "300g",
+        "price": 10900,
+        "listPrice": 14700,
+        "meta": "10,900원",
+        "soldOut": false,
+        "name": "쌍화차 고명 300g",
+        "img": "assets/img/p13411373078-1.png",
+        "storeNo": 13470488411,
+        "prodNo": 13411373078
       }
     ],
-    "groupName": "쌍화차 재료 중량"
-  },
-  {
-    "id": "p7731941273",
-    "storeNo": 7731941273,
-    "prodNo": 7694724160,
-    "name": "쌍화차 재료 4팩 세트",
-    "storeName": "국산 쌍화차 재료 세트 수제 쌍화 만들기 원물 대용량 4팩 청운나래",
-    "cat": "쌍화차재료",
-    "weight": "4팩",
-    "price": 36900,
-    "listPrice": 40000,
-    "img": "assets/img/p7694724160-1.png",
-    "gallery": [
-      "assets/img/p7694724160-1.png"
-    ],
-    "badge": "",
-    "tagline": "집에서 끓이는 진한 쌍화차 한 팩",
-    "desc": "계피를 제외한 약재를 국내산으로 준비한 10가지 구성입니다. 한 팩을 물에 넣고 끓이면 됩니다.",
-    "origin": "국산(계피 제외)",
-    "keep": "서늘한 곳에 보관하고, 개봉 후에는 밀봉해 냉장 보관",
-    "detail": [
-      "assets/img/p7694724160-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "쌍화차",
-    "options": [
-      {
-        "id": "ssanghwa80",
-        "label": "80g",
-        "price": 5900,
-        "meta": "5,900원",
-        "soldOut": false
-      },
-      {
-        "id": "ssanghwa150",
-        "label": "150g",
-        "price": 9900,
-        "meta": "9,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p12757012837",
-        "label": "1,100g",
-        "price": 38900,
-        "meta": "38,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p7731941273",
-        "label": "4팩",
-        "price": 36900,
-        "meta": "36,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "쌍화차 재료 중량"
+    "groupName": "쌍화차 고명 중량"
   },
   {
     "id": "p6787330070",
@@ -222,7 +136,10 @@
     "gallery": [
       "assets/img/ssanghwa150.png",
       "assets/detail/crop-ssanghwa.jpg",
-      "assets/img/p4060484757-1.png"
+      "assets/img/p4060484757-1.png",
+      "assets/img/p5155923019-1.png",
+      "assets/img/p7694724160-1.png",
+      "assets/img/p12699794554-1.png"
     ],
     "badge": "베스트",
     "tagline": "집에서 끓이는 진한 쌍화차 한 팩",
@@ -242,32 +159,52 @@
         "id": "ssanghwa80",
         "label": "80g",
         "price": 5900,
+        "listPrice": 6000,
         "meta": "5,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "수제 쌍화차 재료 80g",
+        "img": "assets/detail/crop-ssanghwa.jpg",
+        "storeNo": 5175487881,
+        "prodNo": 5155923019
       },
       {
         "id": "ssanghwa150",
         "label": "150g",
         "price": 9900,
+        "listPrice": 11000,
         "meta": "9,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p12757012837",
-        "label": "1,100g",
-        "price": 38900,
-        "meta": "38,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "수제 쌍화차 재료 150g",
+        "img": "assets/img/ssanghwa150.png",
+        "storeNo": 4067740921,
+        "prodNo": 4060484757
       },
       {
         "id": "p7731941273",
         "label": "4팩",
         "price": 36900,
+        "listPrice": 40000,
         "meta": "36,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "쌍화차 재료 4팩 세트",
+        "img": "assets/img/p7694724160-1.png",
+        "storeNo": 7731941273,
+        "prodNo": 7694724160
+      },
+      {
+        "id": "p12757012837",
+        "label": "1,100g",
+        "price": 38900,
+        "listPrice": 44000,
+        "meta": "38,900원",
+        "soldOut": false,
+        "name": "쌍화차 재료 1100g 대용량",
+        "img": "assets/img/p12699794554-1.png",
+        "storeNo": 12757012837,
+        "prodNo": 12699794554
       }
     ],
-    "groupName": "쌍화차 재료 중량"
+    "groupName": "쌍화차 재료 용량·구성"
   },
   {
     "id": "p13374130674",
@@ -297,256 +234,6 @@
     "groupName": ""
   },
   {
-    "id": "p6589010847",
-    "storeNo": 6589010847,
-    "prodNo": 6557590966,
-    "name": "볶은 돼지감자차 500g×2",
-    "storeName": "국산 직접재배 볶은 돼지감자차 500g, 2개",
-    "cat": "곡물차",
-    "weight": "500g × 2",
-    "price": 18900,
-    "listPrice": 19500,
-    "img": "assets/img/p6557590966-1.png",
-    "gallery": [
-      "assets/img/p6557590966-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산 직접 재배",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p6557590966-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "기타차",
-    "options": [
-      {
-        "id": "dwaejigamja",
-        "label": "300g",
-        "price": 6900,
-        "meta": "6,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13639237534",
-        "label": "300g × 2",
-        "price": 11900,
-        "meta": "11,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p6589010847",
-        "label": "500g × 2",
-        "price": 18900,
-        "meta": "18,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "돼지감자차 중량"
-  },
-  {
-    "id": "p6289608954",
-    "storeNo": 6289608954,
-    "prodNo": 6259757829,
-    "name": "찰옥수수차 500g",
-    "storeName": "국산 찰옥수수차 500g 압력으로 쪄서 볶은 구수한 물대용차",
-    "cat": "곡물차",
-    "weight": "500g",
-    "price": 4900,
-    "listPrice": 5900,
-    "img": "assets/img/p6259757829-1.png",
-    "gallery": [
-      "assets/img/p6259757829-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p6259757829-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "옥수수차",
-    "options": [
-      {
-        "id": "p6289608954",
-        "label": "500g",
-        "price": 4900,
-        "meta": "4,900원",
-        "soldOut": false
-      },
-      {
-        "id": "chalog",
-        "label": "1kg",
-        "price": 8900,
-        "meta": "8,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13327814324",
-        "label": "2kg",
-        "price": 16800,
-        "meta": "16,800원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "찰옥수수차 중량"
-  },
-  {
-    "id": "p13884550573",
-    "storeNo": 13884550573,
-    "prodNo": 13822791734,
-    "name": "쌍화차 고명 100g",
-    "storeName": "쌍화차고명 100g 세척후 갓구운 견과류 토핑 쌍화차 재료 율무차고명 국산대추칩포함",
-    "cat": "고명·부재료",
-    "weight": "100g",
-    "price": 4900,
-    "listPrice": 5500,
-    "img": "assets/img/p13822791734-1.png",
-    "gallery": [
-      "assets/img/p13822791734-1.png"
-    ],
-    "badge": "",
-    "tagline": "갓 구워 고소한 차 고명",
-    "desc": "깨끗이 씻어 오븐에 구운 고명입니다. 쌍화차에 올리거나 간식으로 드시기 좋습니다.",
-    "origin": "상품 상세 참고",
-    "keep": "직사광선을 피해 서늘한 곳에 보관 (제품별 냉장·냉동 안내 확인)",
-    "detail": [
-      "assets/img/p13822791734-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "쌍화차",
-    "options": [],
-    "groupName": ""
-  },
-  {
-    "id": "p13753916875",
-    "storeNo": 13753916875,
-    "prodNo": 13693164951,
-    "name": "볶은 둥굴레차 1kg (중복 등록)",
-    "storeName": "대를 이어온 정직함 국산 볶은 둥굴레차 1kg, 1개",
-    "cat": "곡물차",
-    "weight": "1kg",
-    "price": 25900,
-    "listPrice": 28000,
-    "img": "assets/img/p13693164951-1.png",
-    "gallery": [
-      "assets/img/p13693164951-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "경북 영주",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p13693164951-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "둥글레차",
-    "options": [],
-    "groupName": ""
-  },
-  {
-    "id": "p13328799398",
-    "storeNo": 13328799398,
-    "prodNo": 13270109533,
-    "name": "볶은 보리차 1kg+1kg",
-    "storeName": "구수한 국산 볶은 보리차 1kg+1kg 대용량 옛날보리차",
-    "cat": "곡물차",
-    "weight": "1kg × 2",
-    "price": 15900,
-    "listPrice": 16000,
-    "img": "assets/img/p13270109533-1.jpg",
-    "gallery": [
-      "assets/img/p13270109533-1.jpg"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p13270109533-1.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "보리차",
-    "options": [
-      {
-        "id": "p5371171936",
-        "label": "500g",
-        "price": 4300,
-        "meta": "4,300원",
-        "soldOut": false
-      },
-      {
-        "id": "bori",
-        "label": "1kg",
-        "price": 7900,
-        "meta": "7,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13328799398",
-        "label": "1kg × 2",
-        "price": 15900,
-        "meta": "15,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "보리차 중량"
-  },
-  {
-    "id": "p13327814324",
-    "storeNo": 13327814324,
-    "prodNo": 13269127724,
-    "name": "찰옥수수차 2kg",
-    "storeName": "압력으로 쪄서 볶은 국산 찰옥수수차 2kg 대용량 물대용차",
-    "cat": "곡물차",
-    "weight": "2kg",
-    "price": 16800,
-    "listPrice": 20000,
-    "img": "assets/img/p13269127724-1.jpg",
-    "gallery": [
-      "assets/img/p13269127724-1.jpg"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p13269127724-1.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "옥수수차",
-    "options": [
-      {
-        "id": "p6289608954",
-        "label": "500g",
-        "price": 4900,
-        "meta": "4,900원",
-        "soldOut": false
-      },
-      {
-        "id": "chalog",
-        "label": "1kg",
-        "price": 8900,
-        "meta": "8,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13327814324",
-        "label": "2kg",
-        "price": 16800,
-        "meta": "16,800원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "찰옥수수차 중량"
-  },
-  {
     "id": "p6722178955",
     "storeNo": 6722178955,
     "prodNo": 6690162422,
@@ -572,55 +259,6 @@
     "storeCat": "황기",
     "options": [],
     "groupName": ""
-  },
-  {
-    "id": "p5371171936",
-    "storeNo": 5371171936,
-    "prodNo": 5349448898,
-    "name": "볶은 보리차 500g",
-    "storeName": "진하게 우러나는 국산 보리차 500g 구수한 볶은보리차",
-    "cat": "곡물차",
-    "weight": "500g",
-    "price": 4300,
-    "listPrice": 5000,
-    "img": "assets/img/p5349448898-1.png",
-    "gallery": [
-      "assets/img/p5349448898-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p5349448898-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "보리차",
-    "options": [
-      {
-        "id": "p5371171936",
-        "label": "500g",
-        "price": 4300,
-        "meta": "4,300원",
-        "soldOut": false
-      },
-      {
-        "id": "bori",
-        "label": "1kg",
-        "price": 7900,
-        "meta": "7,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13328799398",
-        "label": "1kg × 2",
-        "price": 15900,
-        "meta": "15,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "보리차 중량"
   },
   {
     "id": "p4122987256",
@@ -758,55 +396,6 @@
     "groupName": ""
   },
   {
-    "id": "p13639237534",
-    "storeNo": 13639237534,
-    "prodNo": 13579488652,
-    "name": "볶은 돼지감자차 300g×2",
-    "storeName": "국산 직접재배 볶은 돼지감자차 300g, 2개",
-    "cat": "곡물차",
-    "weight": "300g × 2",
-    "price": 11900,
-    "listPrice": 13000,
-    "img": "assets/img/p13579488652-1.png",
-    "gallery": [
-      "assets/img/p13579488652-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산 직접 재배",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p13579488652-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "기타차",
-    "options": [
-      {
-        "id": "dwaejigamja",
-        "label": "300g",
-        "price": 6900,
-        "meta": "6,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13639237534",
-        "label": "300g × 2",
-        "price": 11900,
-        "meta": "11,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p6589010847",
-        "label": "500g × 2",
-        "price": 18900,
-        "meta": "18,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "돼지감자차 중량"
-  },
-  {
     "id": "p13387485879",
     "storeNo": 13387485879,
     "prodNo": 13328620214,
@@ -872,7 +461,9 @@
     "listPrice": 11000,
     "img": "assets/img/p13295109379-1.png",
     "gallery": [
-      "assets/img/p13295109379-1.png"
+      "assets/img/p13295109379-1.png",
+      "assets/img/p7036752511-1.jpg",
+      "assets/img/p6933682614-1.jpg"
     ],
     "badge": "",
     "tagline": "쌍화차 고명",
@@ -889,74 +480,40 @@
         "id": "p7070332920",
         "label": "100g",
         "price": 5900,
+        "listPrice": 6000,
         "meta": "5,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 여주차 100g",
+        "img": "assets/img/p7036752511-1.jpg",
+        "storeNo": 7070332920,
+        "prodNo": 7036752511
       },
       {
         "id": "p13353871560",
         "label": "200g",
         "price": 10900,
+        "listPrice": 11000,
         "meta": "10,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 여주차 200g",
+        "img": "assets/img/p13295109379-1.png",
+        "storeNo": 13353871560,
+        "prodNo": 13295109379
       },
       {
         "id": "p6966837603",
         "label": "1kg",
         "price": 49500,
+        "listPrice": 55000,
         "meta": "49,500원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 여주차 1kg",
+        "img": "assets/img/p6933682614-1.jpg",
+        "storeNo": 6966837603,
+        "prodNo": 6933682614
       }
     ],
     "groupName": "여주차 중량"
-  },
-  {
-    "id": "p13328191253",
-    "storeNo": 13328191253,
-    "prodNo": 13269503193,
-    "name": "볶은 둥굴레차 1kg",
-    "storeName": "대를 이어온 정직함 국산 볶은 둥굴레차 1kg, 1개",
-    "cat": "곡물차",
-    "weight": "1kg",
-    "price": 25900,
-    "listPrice": 28000,
-    "img": "assets/img/p13269503193-1.png",
-    "gallery": [
-      "assets/img/p13269503193-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "경북 영주",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p13269503193-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "둥글레차",
-    "options": [
-      {
-        "id": "dunggulle",
-        "label": "300g",
-        "price": 8800,
-        "meta": "8,800원",
-        "soldOut": false
-      },
-      {
-        "id": "p13328191253",
-        "label": "1kg",
-        "price": 25900,
-        "meta": "25,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p7727960402",
-        "label": "200g × 5",
-        "price": 25900,
-        "meta": "25,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "둥굴레차 중량"
   },
   {
     "id": "dunggulle",
@@ -972,7 +529,9 @@
     "gallery": [
       "assets/img/dunggulle.jpg",
       "assets/detail/crop-dunggulle.jpg",
-      "assets/img/p13269503190-1.png"
+      "assets/img/p13269503190-1.png",
+      "assets/img/p13269503193-1.png",
+      "assets/img/p7690752463-1.jpg"
     ],
     "badge": "베스트",
     "tagline": "우리 집 물맛이 달라지는 구수함",
@@ -991,22 +550,37 @@
         "id": "dunggulle",
         "label": "300g",
         "price": 8800,
+        "listPrice": 9000,
         "meta": "8,800원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 둥굴레차 300g",
+        "img": "assets/img/dunggulle.jpg",
+        "storeNo": 13328191252,
+        "prodNo": 13269503190
       },
       {
         "id": "p13328191253",
         "label": "1kg",
         "price": 25900,
+        "listPrice": 28000,
         "meta": "25,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 둥굴레차 1kg",
+        "img": "assets/img/p13269503193-1.png",
+        "storeNo": 13328191253,
+        "prodNo": 13269503193
       },
       {
         "id": "p7727960402",
         "label": "200g × 5",
         "price": 25900,
+        "listPrice": 29000,
         "meta": "25,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 둥굴레차 200g×5팩",
+        "img": "assets/img/p7690752463-1.jpg",
+        "storeNo": 7727960402,
+        "prodNo": 7690752463
       }
     ],
     "groupName": "둥굴레차 중량"
@@ -1037,55 +611,6 @@
     "storeCat": "기타차",
     "options": [],
     "groupName": ""
-  },
-  {
-    "id": "p12254363280",
-    "storeNo": 12254363280,
-    "prodNo": 12198505911,
-    "name": "볶은 작두콩차 500g×2",
-    "storeName": "국산 볶은 작두콩차 작두콩 물대용차 청운나래 500g, 2개",
-    "cat": "곡물차",
-    "weight": "500g × 2",
-    "price": 42000,
-    "listPrice": 45000,
-    "img": "assets/img/p12198505911-1.png",
-    "gallery": [
-      "assets/img/p12198505911-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산(경북 봉화)",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p12198505911-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "작두콩차",
-    "options": [
-      {
-        "id": "p5764728741",
-        "label": "100g",
-        "price": 4900,
-        "meta": "4,900원",
-        "soldOut": false
-      },
-      {
-        "id": "jakdukong",
-        "label": "200g",
-        "price": 8900,
-        "meta": "8,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p12254363280",
-        "label": "500g × 2",
-        "price": 42000,
-        "meta": "42,000원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "작두콩차 중량"
   },
   {
     "id": "p11796682939",
@@ -1155,7 +680,9 @@
     "gallery": [
       "assets/img/dwaejigamja.png",
       "assets/detail/crop-dwaejigamja.jpg",
-      "assets/img/p9400035252-1.jpg"
+      "assets/img/p9400035252-1.jpg",
+      "assets/img/p13579488652-1.png",
+      "assets/img/p6557590966-1.png"
     ],
     "badge": "",
     "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
@@ -1174,22 +701,37 @@
         "id": "dwaejigamja",
         "label": "300g",
         "price": 6900,
+        "listPrice": 7000,
         "meta": "6,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 돼지감자차 300g",
+        "img": "assets/img/dwaejigamja.png",
+        "storeNo": 9444377000,
+        "prodNo": 9400035252
       },
       {
         "id": "p13639237534",
         "label": "300g × 2",
         "price": 11900,
+        "listPrice": 13000,
         "meta": "11,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 돼지감자차 300g×2",
+        "img": "assets/img/p13579488652-1.png",
+        "storeNo": 13639237534,
+        "prodNo": 13579488652
       },
       {
         "id": "p6589010847",
         "label": "500g × 2",
         "price": 18900,
+        "listPrice": 19500,
         "meta": "18,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 돼지감자차 500g×2",
+        "img": "assets/img/p6557590966-1.png",
+        "storeNo": 6589010847,
+        "prodNo": 6557590966
       }
     ],
     "groupName": "돼지감자차 중량"
@@ -1220,153 +762,6 @@
     "storeCat": "결명자차",
     "options": [],
     "groupName": ""
-  },
-  {
-    "id": "p7727960402",
-    "storeNo": 7727960402,
-    "prodNo": 7690752463,
-    "name": "볶은 둥굴레차 200g×5팩",
-    "storeName": "대를 이어온 정직함 국산 볶은 둥굴레차 200g, 5개",
-    "cat": "곡물차",
-    "weight": "200g × 5",
-    "price": 25900,
-    "listPrice": 29000,
-    "img": "assets/img/p7690752463-1.jpg",
-    "gallery": [
-      "assets/img/p7690752463-1.jpg"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "경북 영주",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p7690752463-1.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "둥글레차",
-    "options": [
-      {
-        "id": "dunggulle",
-        "label": "300g",
-        "price": 8800,
-        "meta": "8,800원",
-        "soldOut": false
-      },
-      {
-        "id": "p13328191253",
-        "label": "1kg",
-        "price": 25900,
-        "meta": "25,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p7727960402",
-        "label": "200g × 5",
-        "price": 25900,
-        "meta": "25,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "둥굴레차 중량"
-  },
-  {
-    "id": "p7070332920",
-    "storeNo": 7070332920,
-    "prodNo": 7036752511,
-    "name": "볶은 여주차 100g",
-    "storeName": "볶은 여주차 100g, 1개",
-    "cat": "약재차",
-    "weight": "100g",
-    "price": 5900,
-    "listPrice": 6000,
-    "img": "assets/img/p7036752511-1.jpg",
-    "gallery": [
-      "assets/img/p7036752511-1.jpg"
-    ],
-    "badge": "",
-    "tagline": "국산 약재를 깨끗이 씻어 직접 볶았습니다",
-    "desc": "대를 이어 약재를 다뤄온 경험으로 원물을 골라 직접 볶고 말렸습니다. 차로 끓여 드시기 좋게 준비했습니다.",
-    "origin": "국산(경북 영주)",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p7036752511-1.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "기타차",
-    "options": [
-      {
-        "id": "p7070332920",
-        "label": "100g",
-        "price": 5900,
-        "meta": "5,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13353871560",
-        "label": "200g",
-        "price": 10900,
-        "meta": "10,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p6966837603",
-        "label": "1kg",
-        "price": 49500,
-        "meta": "49,500원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "여주차 중량"
-  },
-  {
-    "id": "p6966837603",
-    "storeNo": 6966837603,
-    "prodNo": 6933682614,
-    "name": "볶은 여주차 1kg",
-    "storeName": "볶은 여주차 1kg, 1개",
-    "cat": "약재차",
-    "weight": "1kg",
-    "price": 49500,
-    "listPrice": 55000,
-    "img": "assets/img/p6933682614-1.jpg",
-    "gallery": [
-      "assets/img/p6933682614-1.jpg"
-    ],
-    "badge": "",
-    "tagline": "국산 약재를 깨끗이 씻어 직접 볶았습니다",
-    "desc": "대를 이어 약재를 다뤄온 경험으로 원물을 골라 직접 볶고 말렸습니다. 차로 끓여 드시기 좋게 준비했습니다.",
-    "origin": "국산(경북 영주)",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p6933682614-1.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "기타차",
-    "options": [
-      {
-        "id": "p7070332920",
-        "label": "100g",
-        "price": 5900,
-        "meta": "5,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p13353871560",
-        "label": "200g",
-        "price": 10900,
-        "meta": "10,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p6966837603",
-        "label": "1kg",
-        "price": 49500,
-        "meta": "49,500원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "여주차 중량"
   },
   {
     "id": "p6571413008",
@@ -1407,7 +802,8 @@
     "listPrice": 10000,
     "img": "assets/img/p6466332595-1.jpg",
     "gallery": [
-      "assets/img/p6466332595-1.jpg"
+      "assets/img/p6466332595-1.jpg",
+      "assets/img/p6216242517-1.png"
     ],
     "badge": "",
     "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
@@ -1424,57 +820,25 @@
         "id": "p6497325791",
         "label": "100g",
         "price": 8500,
+        "listPrice": 10000,
         "meta": "8,500원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 작두콩알차 100g",
+        "img": "assets/img/p6466332595-1.jpg",
+        "storeNo": 6497325791,
+        "prodNo": 6466332595
       },
       {
         "id": "p6245891321",
         "label": "200g",
         "price": 15500,
+        "listPrice": 16000,
         "meta": "15,500원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "작두콩알차 중량"
-  },
-  {
-    "id": "p6245891321",
-    "storeNo": 6245891321,
-    "prodNo": 6216242517,
-    "name": "볶은 작두콩알차 200g",
-    "storeName": "볶은 작두콩알차 200g",
-    "cat": "곡물차",
-    "weight": "200g",
-    "price": 15500,
-    "listPrice": 16000,
-    "img": "assets/img/p6216242517-1.png",
-    "gallery": [
-      "assets/img/p6216242517-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산(경북 봉화)",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p6216242517-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "작두콩차",
-    "options": [
-      {
-        "id": "p6497325791",
-        "label": "100g",
-        "price": 8500,
-        "meta": "8,500원",
-        "soldOut": false
-      },
-      {
-        "id": "p6245891321",
-        "label": "200g",
-        "price": 15500,
-        "meta": "15,500원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 작두콩알차 200g",
+        "img": "assets/img/p6216242517-1.png",
+        "storeNo": 6245891321,
+        "prodNo": 6216242517
       }
     ],
     "groupName": "작두콩알차 중량"
@@ -1505,55 +869,6 @@
     "storeCat": "작두콩차",
     "options": [],
     "groupName": ""
-  },
-  {
-    "id": "p5764728741",
-    "storeNo": 5764728741,
-    "prodNo": 5738806863,
-    "name": "볶은 작두콩차 100g",
-    "storeName": "국산 볶은 작두콩차 작두콩 물대용차 청운나래 100g, 1개",
-    "cat": "곡물차",
-    "weight": "100g",
-    "price": 4900,
-    "listPrice": 5000,
-    "img": "assets/img/p5738806863-1.png",
-    "gallery": [
-      "assets/img/p5738806863-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산(경북 봉화)",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p5738806863-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "작두콩차",
-    "options": [
-      {
-        "id": "p5764728741",
-        "label": "100g",
-        "price": 4900,
-        "meta": "4,900원",
-        "soldOut": false
-      },
-      {
-        "id": "jakdukong",
-        "label": "200g",
-        "price": 8900,
-        "meta": "8,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p12254363280",
-        "label": "500g × 2",
-        "price": 42000,
-        "meta": "42,000원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "작두콩차 중량"
   },
   {
     "id": "p5693267337",
@@ -1594,7 +909,8 @@
     "listPrice": null,
     "img": "assets/img/p5359909248-1.png",
     "gallery": [
-      "assets/img/p5359909248-1.png"
+      "assets/img/p5359909248-1.png",
+      "assets/img/p501606310-1.png"
     ],
     "badge": "",
     "tagline": "국산 약재를 깨끗이 씻어 직접 볶았습니다",
@@ -1611,15 +927,25 @@
         "id": "p5381742082",
         "label": "300g",
         "price": 14900,
+        "listPrice": null,
         "meta": "14,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "유근피 300g",
+        "img": "assets/img/p5359909248-1.png",
+        "storeNo": 5381742082,
+        "prodNo": 5359909248
       },
       {
         "id": "p501606310",
         "label": "500g",
         "price": 22800,
+        "listPrice": null,
         "meta": "22,800원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "유근피 500g",
+        "img": "assets/img/p501606310-1.png",
+        "storeNo": 501606310,
+        "prodNo": 501606310
       }
     ],
     "groupName": "유근피 중량"
@@ -1650,65 +976,6 @@
     "storeCat": "기타한방재료",
     "options": [],
     "groupName": ""
-  },
-  {
-    "id": "ssanghwa80",
-    "storeNo": 5175487881,
-    "prodNo": 5155923019,
-    "name": "수제 쌍화차 재료 80g",
-    "storeName": "국산 수제 쌍화차 재료 세트 80g 직접 끓이는 원물 쌍화차약재 10가지 구성",
-    "cat": "쌍화차재료",
-    "weight": "80g",
-    "price": 5900,
-    "listPrice": 6000,
-    "img": "assets/detail/crop-ssanghwa.jpg",
-    "gallery": [
-      "assets/detail/crop-ssanghwa.jpg",
-      "assets/img/p5155923019-1.png"
-    ],
-    "badge": "",
-    "tagline": "집에서 끓이는 진한 쌍화차 한 팩",
-    "desc": "계피를 제외한 약재를 국내산으로 준비한 10가지 구성입니다. 한 팩을 물에 넣고 끓이면 됩니다.",
-    "origin": "국산(계피 제외)",
-    "keep": "서늘한 곳에 보관하고, 개봉 후에는 밀봉해 냉장 보관",
-    "detail": [
-      "assets/detail/crop-ssanghwa.jpg",
-      "assets/detail/ss-02.jpg",
-      "assets/detail/ss-03.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "쌍화차",
-    "options": [
-      {
-        "id": "ssanghwa80",
-        "label": "80g",
-        "price": 5900,
-        "meta": "5,900원",
-        "soldOut": false
-      },
-      {
-        "id": "ssanghwa150",
-        "label": "150g",
-        "price": 9900,
-        "meta": "9,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p12757012837",
-        "label": "1,100g",
-        "price": 38900,
-        "meta": "38,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p7731941273",
-        "label": "4팩",
-        "price": 36900,
-        "meta": "36,900원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "쌍화차 재료 중량"
   },
   {
     "id": "p4811894939",
@@ -1805,7 +1072,9 @@
     "gallery": [
       "assets/img/bori.png",
       "assets/detail/crop-bori.jpg",
-      "assets/img/p4602238200-1.png"
+      "assets/img/p4602238200-1.png",
+      "assets/img/p5349448898-1.png",
+      "assets/img/p13270109533-1.jpg"
     ],
     "badge": "",
     "tagline": "오늘 아침 볶은 보리의 향기",
@@ -1824,22 +1093,37 @@
         "id": "p5371171936",
         "label": "500g",
         "price": 4300,
+        "listPrice": 5000,
         "meta": "4,300원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 보리차 500g",
+        "img": "assets/img/p5349448898-1.png",
+        "storeNo": 5371171936,
+        "prodNo": 5349448898
       },
       {
         "id": "bori",
         "label": "1kg",
         "price": 7900,
+        "listPrice": 8500,
         "meta": "7,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 보리차 1kg",
+        "img": "assets/img/bori.png",
+        "storeNo": 4612732965,
+        "prodNo": 4602238200
       },
       {
         "id": "p13328799398",
         "label": "1kg × 2",
         "price": 15900,
+        "listPrice": 16000,
         "meta": "15,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 보리차 1kg+1kg",
+        "img": "assets/img/p13270109533-1.jpg",
+        "storeNo": 13328799398,
+        "prodNo": 13270109533
       }
     ],
     "groupName": "보리차 중량"
@@ -2186,7 +1470,9 @@
     "gallery": [
       "assets/img/jakdukong.png",
       "assets/detail/crop-jakdukong.jpg",
-      "assets/img/p2996669217-1.png"
+      "assets/img/p2996669217-1.png",
+      "assets/img/p5738806863-1.png",
+      "assets/img/p12198505911-1.png"
     ],
     "badge": "",
     "tagline": "보리차처럼 부담 없이 마시는 물대용차",
@@ -2205,22 +1491,37 @@
         "id": "p5764728741",
         "label": "100g",
         "price": 4900,
+        "listPrice": 5000,
         "meta": "4,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 작두콩차 100g",
+        "img": "assets/img/p5738806863-1.png",
+        "storeNo": 5764728741,
+        "prodNo": 5738806863
       },
       {
         "id": "jakdukong",
         "label": "200g",
         "price": 8900,
+        "listPrice": 9000,
         "meta": "8,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 작두콩차 200g",
+        "img": "assets/img/jakdukong.png",
+        "storeNo": 3001017962,
+        "prodNo": 2996669217
       },
       {
         "id": "p12254363280",
         "label": "500g × 2",
         "price": 42000,
+        "listPrice": 45000,
         "meta": "42,000원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "볶은 작두콩차 500g×2",
+        "img": "assets/img/p12198505911-1.png",
+        "storeNo": 12254363280,
+        "prodNo": 12198505911
       }
     ],
     "groupName": "작두콩차 중량"
@@ -2334,33 +1635,6 @@
     "groupName": ""
   },
   {
-    "id": "p2764330192",
-    "storeNo": 2764330192,
-    "prodNo": 2760693461,
-    "name": "피황기 100g",
-    "storeName": "피황기 100g 백숙재료 경북영주",
-    "cat": "백숙재료",
-    "weight": "100g",
-    "price": 5800,
-    "listPrice": 6000,
-    "img": "assets/img/p2760693461-1.jpg",
-    "gallery": [
-      "assets/img/p2760693461-1.jpg"
-    ],
-    "badge": "",
-    "tagline": "닭 한 마리와 한 팩이면 완성되는 보양 한 상",
-    "desc": "약재를 한 팩에 담아 씻어서 냄비에 넣기만 하면 됩니다. 닭·오리백숙, 삼계탕에 쓰기 좋습니다.",
-    "origin": "국산(경북 영주)",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p2760693461-1.jpg"
-    ],
-    "soldOut": false,
-    "storeCat": "황기",
-    "options": [],
-    "groupName": ""
-  },
-  {
     "id": "chalog",
     "storeNo": 2705556495,
     "prodNo": 2702109724,
@@ -2374,7 +1648,9 @@
     "gallery": [
       "assets/detail/crop-chalog.jpg",
       "assets/img/chalog.png",
-      "assets/img/p2702109724-1.png"
+      "assets/img/p2702109724-1.png",
+      "assets/img/p6259757829-1.png",
+      "assets/img/p13269127724-1.jpg"
     ],
     "badge": "",
     "tagline": "매일 마셔도 질리지 않는 구수함",
@@ -2393,22 +1669,37 @@
         "id": "p6289608954",
         "label": "500g",
         "price": 4900,
+        "listPrice": 5900,
         "meta": "4,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "찰옥수수차 500g",
+        "img": "assets/img/p6259757829-1.png",
+        "storeNo": 6289608954,
+        "prodNo": 6259757829
       },
       {
         "id": "chalog",
         "label": "1kg",
         "price": 8900,
+        "listPrice": 10000,
         "meta": "8,900원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "찰옥수수차 1kg",
+        "img": "assets/detail/crop-chalog.jpg",
+        "storeNo": 2705556495,
+        "prodNo": 2702109724
       },
       {
         "id": "p13327814324",
         "label": "2kg",
         "price": 16800,
+        "listPrice": 20000,
         "meta": "16,800원",
-        "soldOut": false
+        "soldOut": false,
+        "name": "찰옥수수차 2kg",
+        "img": "assets/img/p13269127724-1.jpg",
+        "storeNo": 13327814324,
+        "prodNo": 13269127724
       }
     ],
     "groupName": "찰옥수수차 중량"
@@ -2441,48 +1732,6 @@
     "groupName": ""
   },
   {
-    "id": "p501606310",
-    "storeNo": 501606310,
-    "prodNo": 501606310,
-    "name": "유근피 500g",
-    "storeName": "청운나래 국산 유근피 500g 느릅나무 뿌리껍질 원물",
-    "cat": "약재차",
-    "weight": "500g",
-    "price": 22800,
-    "listPrice": null,
-    "img": "assets/img/p501606310-1.png",
-    "gallery": [
-      "assets/img/p501606310-1.png"
-    ],
-    "badge": "",
-    "tagline": "국산 약재를 깨끗이 씻어 직접 볶았습니다",
-    "desc": "대를 이어 약재를 다뤄온 경험으로 원물을 골라 직접 볶고 말렸습니다. 차로 끓여 드시기 좋게 준비했습니다.",
-    "origin": "국산",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p501606310-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "기타한방재료",
-    "options": [
-      {
-        "id": "p5381742082",
-        "label": "300g",
-        "price": 14900,
-        "meta": "14,900원",
-        "soldOut": false
-      },
-      {
-        "id": "p501606310",
-        "label": "500g",
-        "price": 22800,
-        "meta": "22,800원",
-        "soldOut": false
-      }
-    ],
-    "groupName": "유근피 중량"
-  },
-  {
     "id": "p392922159",
     "storeNo": 392922159,
     "prodNo": 392922159,
@@ -2494,7 +1743,8 @@
     "listPrice": 11000,
     "img": "assets/img/p392922159-1.jpg",
     "gallery": [
-      "assets/img/p392922159-1.jpg"
+      "assets/img/p392922159-1.jpg",
+      "assets/img/p2760693461-1.jpg"
     ],
     "badge": "",
     "tagline": "국산 약재를 깨끗이 씻어 직접 볶았습니다",
@@ -2506,13 +1756,38 @@
     ],
     "soldOut": false,
     "storeCat": "황기",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "p2764330192",
+        "label": "100g",
+        "price": 5800,
+        "listPrice": 6000,
+        "meta": "5,800원",
+        "soldOut": false,
+        "name": "피황기 100g",
+        "img": "assets/img/p2760693461-1.jpg",
+        "storeNo": 2764330192,
+        "prodNo": 2760693461
+      },
+      {
+        "id": "p392922159",
+        "label": "200g",
+        "price": 9900,
+        "listPrice": 11000,
+        "meta": "9,900원",
+        "soldOut": false,
+        "name": "황기차(피황기) 200g",
+        "img": "assets/img/p392922159-1.jpg",
+        "storeNo": 392922159,
+        "prodNo": 392922159
+      }
+    ],
+    "groupName": "황기(피황기) 중량"
   }
 ];
 
   var CATS = ["전체", "곡물차", "약재차", "쌍화차재료", "백숙재료", "고명·부재료", "세트·선물"];
-  var FEATURED_IDS = ["dunggulle", "jakdukong", "bori", "chalog", "maekmundong", "p13353871560", "ssanghwa150", "ssanghwa80", "baeksuk", "p5693267337", "p13470488411", "p13693186347"];
+  var FEATURED_IDS = ["dunggulle", "jakdukong", "bori", "chalog", "maekmundong", "p13353871560", "ssanghwa150", "dwaejigamja", "baeksuk", "p5693267337", "p13470488411", "p13693186347"];
 
   /* ---------------------------------------------------------------
      유틸
@@ -2522,6 +1797,26 @@
     for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
     return null;
   }
+  /* 변형(중량 옵션) 색인 — 상품 id와 옵션 id를 모두 { product, option } 으로 찾는다.
+     통합 상품의 1kg·200g 같은 옵션도 장바구니·상세 링크에서 하나의 품목으로 다룬다.
+     지운 중복 상품의 예전 링크·장바구니 id는 같은 품목의 옵션으로 이어 준다. */
+  var ALIASES = { 'p13753916875': 'p13328191253' };
+  var VARIANTS = (function () {
+    var map = {};
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var p = PRODUCTS[i];
+      map[p.id] = { product: p, option: {
+        id: p.id, label: p.weight, price: p.price, listPrice: p.listPrice,
+        name: p.name, storeNo: p.storeNo, soldOut: !!p.soldOut
+      } };
+      var opts = p.options || [];
+      for (var j = 0; j < opts.length; j++) {
+        if (!map[opts[j].id]) map[opts[j].id] = { product: p, option: opts[j] };
+      }
+    }
+    return map;
+  })();
+  function variantById(id) { return VARIANTS[id] || VARIANTS[ALIASES[id]] || null; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2580,8 +1875,20 @@
 
   function cartLines() {
     return readCart().map(function (it) {
-      var p = byId(it.id);
-      return p ? { product: p, qty: it.qty, line: p.price * it.qty } : null;
+      var v = variantById(it.id);
+      if (!v) return null;
+      var o = v.option;
+      return {
+        id: it.id,
+        product: v.product,
+        option: o,
+        name: o.name || v.product.name,
+        img: v.product.img,
+        weight: o.label || v.product.weight,
+        price: o.price,
+        qty: it.qty,
+        line: o.price * it.qty
+      };
     }).filter(Boolean);
   }
   function totals() {
@@ -2612,19 +1919,20 @@
     }
   }
 
-  function priceHTML(p) {
+  function priceHTMLOf(price, listPrice) {
     var out = '';
-    if (p.listPrice && p.listPrice > p.price) {
-      out += '<span class="was">' + won(p.listPrice) + '</span>';
-      out += '<span class="off">' + Math.round((1 - p.price / p.listPrice) * 100) + '%</span>';
+    if (listPrice && listPrice > price) {
+      out += '<span class="was">' + won(listPrice) + '</span>';
+      out += '<span class="off">' + Math.round((1 - price / listPrice) * 100) + '%</span>';
     }
-    out += '<span class="price">' + won(p.price) + '</span>';
+    out += '<span class="price">' + won(price) + '</span>';
     return out;
   }
+  function priceHTML(p) { return priceHTMLOf(p.price, p.listPrice); }
 
   function cardHTML(p) {
     var optNote = (p.options && p.options.length > 1)
-      ? '<span class="opt-note">중량 ' + p.options.length + '가지</span>' : '';
+      ? '<span class="opt-note">옵션 ' + p.options.length + '가지</span>' : '';
     return '' +
       '<a class="card' + (p.soldOut ? ' is-soldout' : '') + '" href="product.html?id=' + p.id + '">' +
       '  <div class="card-thumb">' +
@@ -2693,14 +2001,16 @@
     var root = document.getElementById('product-detail');
     if (!root) return;
     var id = (new URLSearchParams(window.location.search)).get('id');
-    var p = byId(id) || PRODUCTS[0];
+    var entry = variantById(id);          /* 중량 옵션 링크(?id=p13328191253)도 대표 상품 화면으로 연다 */
+    var p = entry ? entry.product : (byId(id) || PRODUCTS[0]);
+    var initOptId = entry ? entry.option.id : p.id;
 
     document.title = p.name + ' — 청운나래';
     var crumb = document.getElementById('crumb-name');
     if (crumb) crumb.textContent = p.name;
 
     var qty = 1;
-    var current = p;
+    var current = entry || VARIANTS[p.id];
 
     var optBlock = '';
     if (p.options && p.options.length > 1) {
@@ -2711,7 +2021,7 @@
              p.options.map(function (o) {
                return '<label class="opt-item' + (o.soldOut ? ' is-soldout' : '') + '">' +
                  '<input type="radio" name="weight-opt" value="' + o.id + '"' +
-                 (o.id === p.id ? ' checked' : '') + (o.soldOut ? ' disabled' : '') + '>' +
+                 (o.id === initOptId ? ' checked' : '') + (o.soldOut ? ' disabled' : '') + '>' +
                  '<span class="ol">' + esc(o.label) + '</span>' +
                  '<span class="op">' + (o.soldOut ? '품절' : won(o.price)) + '</span>' +
                  '</label>';
@@ -2770,7 +2080,7 @@
       '  <div class="facts">' +
       '    <div><span class="k">제품명</span><span id="fact-name">' + esc(p.name) + '</span></div>' +
       '    <div><span class="k">스토어 상품명</span><span>' + esc(p.storeName) + '</span></div>' +
-      '    <div><span class="k">상품번호</span><span>' + p.storeNo + '</span></div>' +
+      '    <div><span class="k">상품번호</span><span id="fact-storeno">' + p.storeNo + '</span></div>' +
       '    <div><span class="k">식품 유형</span><span>침출차 · 농산물 가공품</span></div>' +
       '    <div><span class="k">원산지</span><span id="fact-origin">' + esc(p.origin) + '</span></div>' +
       '    <div><span class="k">보관 방법</span><span>' + esc(p.keep) + '</span></div>' +
@@ -2799,29 +2109,45 @@
     var nameEl = document.getElementById('pd-name');
     var factName = document.getElementById('fact-name');
     var factOrigin = document.getElementById('fact-origin');
+    var factStoreNo = document.getElementById('fact-storeno');
     var optList = document.getElementById('opt-list');
 
     function selectOption(optId) {
-      var next = byId(optId);
-      if (!next) return;
-      current = next;
-      priceBox.innerHTML = priceHTML(current) + '<span class="unit" id="pd-unit">/ ' + esc(current.weight) + '</span>';
-      if (weightEl) weightEl.textContent = current.weight;
-      if (unitEl) unitEl.textContent = '/ ' + current.weight;
-      if (nameEl) nameEl.textContent = current.name;
-      if (factName) factName.textContent = current.name;
-      if (factOrigin) factOrigin.textContent = current.origin;
+      var v = variantById(optId);
+      if (!v) return;
+      current = v;
+      var o = v.option;
+      var optName = o.name || v.product.name;
+      var optWeight = o.label || v.product.weight;
+      priceBox.innerHTML = priceHTMLOf(o.price, o.listPrice) + '<span class="unit" id="pd-unit">/ ' + esc(optWeight) + '</span>';
+      if (weightEl) weightEl.textContent = optWeight;
+      if (unitEl) unitEl.textContent = '/ ' + optWeight;
+      if (nameEl) nameEl.textContent = optName;
+      if (factName) factName.textContent = optName;
+      if (factStoreNo && o.storeNo) factStoreNo.textContent = o.storeNo;
+      if (factOrigin) factOrigin.textContent = v.product.origin;
+      /* 선택한 중량의 사진이 갤러리에 있으면 대표 이미지를 그 사진으로 바꿔 준다 */
+      if (o.img && main) {
+        for (var t = 0; t < v.product.gallery.length; t++) {
+          if (v.product.gallery[t] === o.img) {
+            main.src = o.img;
+            var thumbImgs = thumbs ? thumbs.querySelectorAll('img') : [];
+            for (var k = 0; k < thumbImgs.length; k++) thumbImgs[k].className = (k === t ? 'on' : '');
+            break;
+          }
+        }
+      }
       var btns = document.querySelectorAll('#btn-cart, #btn-buy');
-      for (var i = 0; i < btns.length; i++) btns[i].disabled = !!current.soldOut;
-      document.title = current.name + ' — 청운나래';
+      for (var i = 0; i < btns.length; i++) btns[i].disabled = !!o.soldOut;
+      document.title = optName + ' — 청운나래';
       var crumbEl = document.getElementById('crumb-name');
-      if (crumbEl) crumbEl.textContent = current.name;
+      if (crumbEl) crumbEl.textContent = optName;
     }
     if (optList) {
       optList.addEventListener('change', function (e) {
         if (e.target && e.target.name === 'weight-opt') selectOption(e.target.value);
       });
-      selectOption(p.id);
+      selectOption(initOptId);
     }
 
     var qv = document.getElementById('q-val');
@@ -2844,16 +2170,16 @@
 
     var btnCart = document.getElementById('btn-cart');
     var btnBuy = document.getElementById('btn-buy');
-    if (p.soldOut) { btnCart.disabled = true; btnBuy.disabled = true; }
+    if (current && current.option.soldOut) { btnCart.disabled = true; btnBuy.disabled = true; }
 
     btnCart.addEventListener('click', function () {
-      if (current.soldOut) return;
-      addToCart(current.id, qty);
-      toast('장바구니에 담았습니다. (' + current.name + ' ' + qty + '개)');
+      if (!current || current.option.soldOut) return;
+      addToCart(current.option.id, qty);
+      toast('장바구니에 담았습니다. (' + (current.option.name || current.product.name) + ' ' + qty + '개)');
     });
     btnBuy.addEventListener('click', function () {
-      if (current.soldOut) return;
-      addToCart(current.id, qty);
+      if (!current || current.option.soldOut) return;
+      addToCart(current.option.id, qty);
       window.location.href = 'order.html';
     });
   }
@@ -2878,20 +2204,19 @@
       }
       var t = totals();
       var rows = lines.map(function (l) {
-        var p = l.product;
         return '' +
           '<div class="cart-item">' +
-          '  <div class="thumb"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
+          '  <div class="thumb"><img src="' + l.img + '" alt="' + esc(l.name) + '" loading="lazy"></div>' +
           '  <div>' +
-          '    <h3>' + esc(p.name) + '</h3>' +
-          '    <p class="meta">' + esc(p.weight) + ' · ' + won(p.price) + '</p>' +
+          '    <h3>' + esc(l.name) + '</h3>' +
+          '    <p class="meta">' + esc(l.weight) + ' · ' + won(l.price) + '</p>' +
           '    <div class="ctrl-row">' +
           '      <div class="qty sm">' +
-          '        <button type="button" data-act="minus" data-id="' + p.id + '" aria-label="수량 줄이기">−</button>' +
-          '        <input type="text" value="' + l.qty + '" data-id="' + p.id + '" inputmode="numeric" aria-label="수량">' +
-          '        <button type="button" data-act="plus" data-id="' + p.id + '" aria-label="수량 늘리기">+</button>' +
+          '        <button type="button" data-act="minus" data-id="' + l.id + '" aria-label="수량 줄이기">−</button>' +
+          '        <input type="text" value="' + l.qty + '" data-id="' + l.id + '" inputmode="numeric" aria-label="수량">' +
+          '        <button type="button" data-act="plus" data-id="' + l.id + '" aria-label="수량 늘리기">+</button>' +
           '      </div>' +
-          '      <button class="link-quiet" type="button" data-act="remove" data-id="' + p.id + '">삭제</button>' +
+          '      <button class="link-quiet" type="button" data-act="remove" data-id="' + l.id + '">삭제</button>' +
           '    </div>' +
           '  </div>' +
           '  <div class="line-total">' + won(l.line) + '</div>' +
@@ -2931,7 +2256,7 @@
       if (!b) return;
       var id = b.getAttribute('data-id');
       var act = b.getAttribute('data-act');
-      var line = cartLines().filter(function (l) { return l.product.id === id; })[0];
+      var line = cartLines().filter(function (l) { return l.id === id; })[0];
       if (act === 'remove') { removeItem(id); paint(); return; }
       if (!line) return;
       if (act === 'plus') setQty(id, line.qty + 1);
@@ -2973,8 +2298,8 @@
       '<div class="items">' +
          lines.map(function (l) {
            return '<div class="item">' +
-             '<img src="' + l.product.img + '" alt="">' +
-             '<span class="nm">' + esc(l.product.name) + '<br><span style="color:#6F675C;font-size:12px">' + esc(l.product.weight) + ' · ' + l.qty + '개</span></span>' +
+             '<img src="' + l.img + '" alt="">' +
+             '<span class="nm">' + esc(l.name) + '<br><span style="color:#6F675C;font-size:12px">' + esc(l.weight) + ' · ' + l.qty + '개</span></span>' +
              '<span>' + won(l.line) + '</span>' +
              '</div>';
          }).join('') +
@@ -3049,8 +2374,8 @@
       '<div class="items">' +
          lines.map(function (l) {
            return '<div class="item">' +
-             '<img src="' + l.product.img + '" alt="">' +
-             '<span class="nm">' + esc(l.product.name) + '<br><span style="color:#6F675C;font-size:12px">' + esc(l.product.weight) + ' · ' + l.qty + '개</span></span>' +
+             '<img src="' + l.img + '" alt="">' +
+             '<span class="nm">' + esc(l.name) + '<br><span style="color:#6F675C;font-size:12px">' + esc(l.weight) + ' · ' + l.qty + '개</span></span>' +
              '<span>' + won(l.line) + '</span></div>';
          }).join('') +
       '</div>' +
