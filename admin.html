@@ -175,7 +175,12 @@ p{margin:0}
 .optrow .soldoutmark{font-size:10.5px;color:var(--warn);margin-left:4px}
 
 .hint{padding:26px 18px;text-align:center;color:var(--muted);font-size:13.5px;grid-column:1/-1;line-height:1.8}
+@media (min-width:1240px){
+  .bottombar{padding-left:calc((100vw - 1180px)/2 + 4px);padding-right:calc((100vw - 1180px)/2 + 4px)}
+}
+
 .hint .btn{margin-top:12px}
+.hint .small{display:block;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
 
 /* ---------- 하단 고정 바 ---------- */
 .bottombar{
@@ -236,7 +241,6 @@ p{margin:0}
   .panel.open{display:block;max-width:1180px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
   .pricegrid input,.full input,.ptitle input.name,.optrow input,.optrow .oname input{font-size:15px}
   .bottombar{padding:10px 20px}
-  .bact{margin-left:auto}
 }
 </style>
 </head>
@@ -396,6 +400,8 @@ p{margin:0}
   var busy = false;
   var ready = false;
   var allowUnload = false;
+  var loadTimer = null;
+  var loadTry = 0;
 
   try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { token = ''; }
 
@@ -882,8 +888,10 @@ p{margin:0}
 
   /* ---------------- 처음 시작 ---------------- */
   function start(data) {
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
     if (!data || !data.length) {
-      $('#list').innerHTML = '<p class="hint">상품 정보를 읽지 못했습니다.<br>인터넷 연결을 확인한 뒤 새로고침해 주세요.' +
+      $('#list').innerHTML = '<p class="hint">상품 정보를 읽지 못했습니다.' +
+        '<br>인터넷 연결을 확인한 뒤 새로고침해 주세요.' +
         '<br><button class="btn" type="button" onclick="location.reload()">새로고침</button></p>';
       return;
     }
@@ -1012,16 +1020,28 @@ p{margin:0}
 
     updateTokenUI();
 
-    /* 상품 데이터: 캐시를 피해 새로 읽는다 */
-    var s = document.createElement('script');
-    s.src = 'assets/products.js?t=' + Date.now();
-    s.onload = function () { start(window.CW_PRODUCTS); };
-    s.onerror = function () {
-      $('#list').innerHTML = '<p class="hint">상품 데이터(assets/products.js)를 불러오지 못했습니다.' +
-        '<br>인터넷 연결을 확인한 뒤 새로고침해 주세요.' +
-        '<br><button class="btn" type="button" onclick="location.reload()">새로고침</button></p>';
-    };
-    document.head.appendChild(s);
+    /* 상품 데이터: 캐시를 피해 새로 읽는다 (느릴 때를 대비해 안내와 1회 재시도) */
+    function loadData() {
+      loadTry++;
+      var s = document.createElement('script');
+      s.src = 'assets/products.js?t=' + Date.now();
+      s.onload = function () { start(window.CW_PRODUCTS); };
+      s.onerror = function () {
+        if (loadTry < 2) { setTimeout(loadData, 1200); return; }
+        if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+        $('#list').innerHTML = '<p class="hint">상품 데이터(assets/products.js)를 불러오지 못했습니다.' +
+          '<span class="small">인터넷 연결을 확인한 뒤 새로고침해 주세요.</span>' +
+          '<button class="btn" type="button" onclick="location.reload()">새로고침</button></p>';
+      };
+      document.head.appendChild(s);
+    }
+    loadTimer = setTimeout(function () {
+      if (!ready) {
+        $('#list').innerHTML = '<p class="hint">상품 정보를 불러오는 중입니다…' +
+          '<span class="small">처음 여는 날은 20~30초 걸릴 수 있습니다. 잠시만 기다려 주세요.</span></p>';
+      }
+    }, 6000);
+    loadData();
   }
 
   function testConnection() {
