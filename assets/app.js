@@ -239,6 +239,8 @@
 
     var qty = 1;
     var current = entry || VARIANTS[p.id];
+    var gal = (p.gallery && p.gallery.length) ? p.gallery : [p.img];
+    var det = p.detail || [];
 
     var optBlock = '';
     if (p.options && p.options.length > 1) {
@@ -261,9 +263,9 @@
     root.innerHTML = '' +
       '<div class="pd">' +
       '  <div>' +
-      '    <div class="pd-media"><img id="pd-main" src="' + p.gallery[0] + '" alt="' + esc(p.name) + '"></div>' +
+      '    <div class="pd-media"><img id="pd-main" src="' + gal[0] + '" alt="' + esc(p.name) + '"></div>' +
       '    <div class="pd-thumbs" id="pd-thumbs">' +
-             p.gallery.map(function (g, i) {
+             gal.map(function (g, i) {
                return '<img src="' + g + '" alt="" data-src="' + g + '" class="' + (i === 0 ? 'on' : '') + '" loading="lazy">';
              }).join('') +
       '    </div>' +
@@ -297,12 +299,13 @@
       '    <p class="ship-note">평일 오전 주문 건은 당일 로스팅 후 순차 발송됩니다. 제품 사진은 실제와 색상이 다를 수 있습니다.</p>' +
       '  </div>' +
       '</div>' +
+      (det.length ?
       '<div class="detail-block">' +
       '  <h2>상세 정보</h2>' +
       '  <div class="detail-imgs">' +
-           p.detail.map(function (d) { return '<img src="' + d + '" alt="' + esc(p.name) + ' 상세 이미지" loading="lazy">'; }).join('') +
+             det.map(function (d) { return '<img src="' + d + '" alt="' + esc(p.name) + ' 상세 이미지" loading="lazy">'; }).join('') +
       '  </div>' +
-      '</div>' +
+      '</div>' : '') +
       '<div class="detail-block">' +
       '  <h2>상품 정보</h2>' +
       '  <div class="facts">' +
