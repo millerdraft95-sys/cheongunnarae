@@ -10,6 +10,19 @@
   var SHIPPING_FEE = 3000;
   var FREE_FROM = 35000;
 
+  /* 주문 접수 설정 — 무통장 입금(계좌이체) 전용, PG 없음.
+     주문서는 무료 폼 전송 서비스 Web3Forms(250건/월 무료)를 거쳐 miller95@naver.com 으로 전송된다.
+     access_key 는 공개용 키(이메일 별칭)로, 클라이언트 코드에 두는 것이 정상이다. */
+  var ORDER = {
+    endpoint: 'https://api.web3forms.com/submit',
+    accessKey: '86c1fa0b-d835-4f6f-816e-3247fff6a448',
+    bank: '기업은행',
+    account: '235-082719-01-011',
+    holder: '임종윤',
+    phone: '010-8556-5061',
+    storageKey: 'cheongunnarae_order'
+  };
+
   /* 상품 데이터는 assets/products.js (window.CW_PRODUCTS) 한 곳에 있습니다.
      관리자 화면(admin.html)이 GitHub API로 그 파일을 고쳐 배포합니다. */
   var PRODUCTS = window.CW_PRODUCTS || [];
@@ -506,8 +519,136 @@
   }
 
   /* ---------------------------------------------------------------
-     order.html
+     order.html / payment.html — 무통장 입금(계좌이체) 주문
      --------------------------------------------------------------- */
+  function pad2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+  function kstStamp(d) {
+    var t = new Date(d.getTime() + 9 * 3600 * 1000);
+    return {
+      ymd: t.getUTCFullYear() + pad2(t.getUTCMonth() + 1) + pad2(t.getUTCDate()),
+      text: t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate())
+        + ' ' + pad2(t.getUTCHours()) + ':' + pad2(t.getUTCMinutes())
+    };
+  }
+  function newOrderNo(d) {
+    var rnd;
+    try {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      rnd = 1000 + (a[0] % 9000);
+    } catch (e) {
+      rnd = Math.floor(1000 + Math.random() * 9000);
+    }
+    return 'CN' + kstStamp(d).ymd + '-' + rnd;
+  }
+  function cellWidth(s) {
+    var w = 0, str = String(s == null ? '' : s);
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if ((c >= 0x1100 && c <= 0x115F) || (c >= 0x2E80 && c <= 0xA4CF) ||
+          (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0xF900 && c <= 0xFAFF) ||
+          (c >= 0xFE30 && c <= 0xFE4F) || (c >= 0xFF00 && c <= 0xFF60) ||
+          (c >= 0xFFE0 && c <= 0xFFE6)) w += 2;
+      else w += 1;
+    }
+    return w;
+  }
+  function padCell(s, width) {
+    s = String(s == null ? '' : s);
+    var gap = width - cellWidth(s);
+    return s + (gap > 0 ? new Array(gap + 1).join(' ') : '');
+  }
+  function textTable(headers, rows, rightCols) {
+    var widths = headers.map(function (h, i) {
+      var w = cellWidth(h);
+      for (var r = 0; r < rows.length; r++) w = Math.max(w, cellWidth(rows[r][i]));
+      return w;
+    });
+    function line(cells) {
+      return cells.map(function (c, i) {
+        c = String(c == null ? '' : c);
+        if (rightCols && rightCols[i]) return padCell('', widths[i] - cellWidth(c)) + c;
+        return padCell(c, widths[i]);
+      }).join(' | ');
+    }
+    var sep = widths.map(function (w) { return new Array(w + 3).join('-'); }).join('-+-');
+    return [line(headers), sep].concat(rows.map(line)).join('\n');
+  }
+
+  function buildOrderText(o) {
+    var itemRows = o.lines.map(function (l) {
+      var label = l.name + (l.weight && l.name.indexOf(l.weight) < 0 ? ' / ' + l.weight : '');
+      return [label, l.qty + '개', won(l.line)];
+    });
+    var out = [];
+    out.push('청운나래 자사몰 주문서' + (o.test ? ' [테스트]' : ''));
+    out.push('');
+    out.push('주문번호: ' + o.orderNo);
+    out.push('주문일시: ' + o.atText + ' (한국시간)');
+    out.push('결제방법: 무통장 입금(계좌이체)');
+    out.push('');
+    out.push('[주문 상품]');
+    out.push(textTable(['상품 / 옵션', '수량', '금액'], itemRows, [false, true, true]));
+    out.push('');
+    out.push('상품금액: ' + won(o.sub));
+    out.push('배송비: ' + (o.ship === 0 ? '무료' : won(o.ship)));
+    out.push('총 입금금액: ' + won(o.total));
+    out.push('');
+    out.push('[주문자]');
+    out.push('이름: ' + o.orderer);
+    out.push('연락처: ' + o.ordererPhone);
+    if (o.ordererEmail) out.push('이메일: ' + o.ordererEmail);
+    out.push('입금자명: ' + o.payer + (o.payer === o.orderer ? ' (주문자명과 같음)' : ' (주문자명과 다름)'));
+    out.push('');
+    out.push('[받는 분]');
+    out.push('이름: ' + o.receiver);
+    out.push('연락처: ' + o.receiverPhone);
+    out.push('주소: (' + o.postcode + ') ' + o.addr + ' ' + o.addrDetail);
+    out.push('배송메모: ' + (o.memo || '-'));
+    out.push('');
+    out.push('[입금 안내]');
+    out.push(ORDER.bank + ' ' + ORDER.account + ' (예금주: ' + ORDER.holder + ')');
+    out.push('입금자명을 주문자명으로 적어 주세요.');
+    out.push('입금 확인 후 순차 발송합니다.');
+    out.push('문의: ' + ORDER.phone);
+    return out.join('\n');
+  }
+
+  function sendOrder(o) {
+    var fd = new FormData();
+    fd.append('access_key', ORDER.accessKey);
+    fd.append('subject', (o.test ? '[테스트] ' : '') + '[청운나래 주문] ' + o.orderNo + ' / ' + o.orderer + ' / ' + won(o.total));
+    fd.append('from_name', '청운나래 자사몰');
+    fd.append('name', o.orderer);
+    if (o.ordererEmail) fd.append('email', o.ordererEmail);
+    fd.append('botcheck', '');
+    fd.append('order_no', o.orderNo);
+    fd.append('total', String(o.total));
+    fd.append('message', o.orderText);
+    return fetch(ORDER.endpoint, {
+      method: 'POST',
+      body: fd,
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) { data = null; }
+        if (!res.ok || !data || data.success !== true) {
+          var msg = (data && data.message) ? data.message : ('HTTP ' + res.status);
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  function saveOrder(o) {
+    try { window.sessionStorage.setItem(ORDER.storageKey, JSON.stringify(o)); } catch (e) {}
+  }
+  function loadOrder() {
+    try { return JSON.parse(window.sessionStorage.getItem(ORDER.storageKey) || 'null'); } catch (e) { return null; }
+  }
+
   function initOrder() {
     var sum = document.getElementById('order-summary');
     if (!sum) return;
@@ -537,11 +678,13 @@
       '</div>' +
       '<div class="row"><span>상품 금액</span><span>' + won(t.sub) + '</span></div>' +
       '<div class="row"><span>배송비</span><span>' + (t.ship === 0 ? '무료' : won(t.ship)) + '</span></div>' +
-      '<div class="row total"><span>총 결제 금액</span><strong>' + won(t.total) + '</strong></div>' +
-      '<p class="note">결제 수단 연결 전이라, 다음 단계에서 실제 결제는 이루어지지 않습니다.</p>';
+      '<div class="row total"><span>총 입금 금액</span><strong>' + won(t.total) + '</strong></div>' +
+      '<p class="note">주문 후 ' + ORDER.bank + ' ' + ORDER.account + ' (예금주 ' + ORDER.holder + ')로 입금해 주시면 확인하고 보내 드립니다.</p>';
 
     var form = document.getElementById('order-form');
     if (!form) return;
+    var TEST_MODE = /[?&]test=1\b/.test(window.location.search);
+    var submitting = false;
 
     function mark(el, bad) {
       var f = el.closest('.field');
@@ -549,6 +692,7 @@
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submitting) return;
       var ok = true;
       var need = ['orderer_name', 'orderer_phone', 'receiver_name', 'receiver_phone', 'addr', 'addr_detail', 'postcode'];
       need.forEach(function (n) {
@@ -572,48 +716,195 @@
         if (first) first.focus();
         return;
       }
-      try {
-        window.sessionStorage.setItem('cheongunnarae_order', JSON.stringify({
-          orderer: form.elements['orderer_name'].value,
-          receiver: form.elements['receiver_name'].value,
-          memo: form.elements['memo'] ? form.elements['memo'].value : '',
-          total: totals().total,
-          at: new Date().toISOString()
-        }));
-      } catch (err) { /* 저장 실패해도 다음 화면으로 진행 */ }
-      window.location.href = 'payment.html';
+
+      var currentLines = cartLines();
+      if (!currentLines.length) { window.location.reload(); return; }
+      var currentTotals = totals();
+      var now = new Date();
+      var stamp = kstStamp(now);
+      var ordererName = form.elements['orderer_name'].value.trim();
+      var payerEl = form.elements['payer_name'];
+      var payer = (payerEl && payerEl.value.trim()) ? payerEl.value.trim() : ordererName;
+      var order = {
+        orderNo: newOrderNo(now),
+        at: now.toISOString(),
+        atText: stamp.text,
+        test: TEST_MODE,
+        status: 'sending',
+        orderer: ordererName,
+        ordererPhone: form.elements['orderer_phone'].value.trim(),
+        ordererEmail: form.elements['orderer_email'] ? form.elements['orderer_email'].value.trim() : '',
+        payer: payer,
+        receiver: form.elements['receiver_name'].value.trim(),
+        receiverPhone: form.elements['receiver_phone'].value.trim(),
+        postcode: form.elements['postcode'].value.trim(),
+        addr: form.elements['addr'].value.trim(),
+        addrDetail: form.elements['addr_detail'].value.trim(),
+        memo: form.elements['memo'] ? form.elements['memo'].value.trim() : '',
+        lines: currentLines.map(function (l) {
+          return { id: l.id, name: l.name, weight: l.weight, img: l.img, qty: l.qty, price: l.price, line: l.line };
+        }),
+        qty: currentTotals.qty,
+        sub: currentTotals.sub,
+        ship: currentTotals.ship,
+        total: currentTotals.total
+      };
+      order.orderText = buildOrderText(order);
+      saveOrder(order);
+
+      submitting = true;
+      var btn = form.querySelector('button[type="submit"]');
+      if (!btn) btn = document.querySelector('button[type="submit"][form="order-form"]');
+      var btnLabel = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '주문 보내는 중…'; }
+
+      sendOrder(order).then(function () {
+        order.status = 'sent';
+        saveOrder(order);
+        writeCart([]);                       /* 전송 성공 시 장바구니를 비운다 */
+        window.location.href = 'payment.html';
+      }).catch(function (err) {
+        order.status = 'failed';
+        order.error = (err && err.message) ? String(err.message) : '전송 오류';
+        saveOrder(order);                    /* 실패해도 주문 내용을 남겨 입금 안내 화면에서 보여 준다 */
+        window.location.href = 'payment.html';
+      });
+      if (btn) setTimeout(function () { if (submitting) { btn.disabled = false; btn.textContent = btnLabel; } }, 1500);
     });
   }
 
   /* ---------------------------------------------------------------
-     payment.html
+     payment.html — 주문 완료 · 입금 안내
      --------------------------------------------------------------- */
-  function initPayment() {
+  function payIcon(ok) {
+    if (ok) {
+      return '<span class="icon">' +
+        '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+        '<path d="M4 12.5l5 5L20 6.5"/></svg></span>';
+    }
+    return '<span class="icon">' +
+      '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6"/></svg></span>';
+  }
+
+  function bankBoxHTML(order) {
+    var payerNote;
+    if (order && order.payer && order.payer !== order.orderer) {
+      payerNote = '입금자명은 <strong>' + esc(order.payer) + '</strong>으로 적어 주세요. (주문자명: ' + esc(order.orderer) + ')';
+    } else {
+      payerNote = '입금자명을 주문자명으로 적어 주세요. (주문자명: <strong>' + esc(order ? order.orderer : '') + '</strong>)';
+    }
+    return '' +
+      '<div class="bank-box">' +
+      '  <div class="bank-row"><span>입금 계좌</span><strong>' + ORDER.bank + ' ' + ORDER.account + '</strong></div>' +
+      '  <div class="bank-row"><span>예금주</span><strong>' + ORDER.holder + '</strong></div>' +
+      '  <div class="bank-row"><span>입금할 금액</span><strong class="amount">' + won(order.total) + '</strong></div>' +
+      '  <p class="bank-note">' + payerNote + '<br>입금 확인 후 순차 발송합니다.<br>문의: <a href="tel:' + ORDER.phone.replace(/-/g, '') + '">' + ORDER.phone + '</a></p>' +
+      '</div>';
+  }
+
+  function paintPayment(order) {
+    var guide = document.getElementById('pay-guide');
     var box = document.getElementById('pay-summary');
-    if (!box) return;
-    var lines = cartLines();
-    if (!lines.length) {
-      box.innerHTML = '<p style="font-size:13px;color:#6F675C">주문 내역이 없습니다. <a href="products.html" style="text-decoration:underline">상품 보기</a></p>';
+    var sent = order.status === 'sent';
+    var payerCheck = (order.payer && order.payer !== order.orderer)
+      ? '입금자명은 ' + esc(order.payer) + '으로 적어 주세요. (주문자명: ' + esc(order.orderer) + ')'
+      : '입금자명을 주문자명으로 적어 주세요. (주문자명: ' + esc(order.orderer) + ')' + '';
+
+    if (guide) {
+      var head = sent
+        ? payIcon(true) +
+          '<h1>주문이 접수되었습니다</h1>' +
+          '<p>아래 계좌로 <strong>' + won(order.total) + '</strong>을 입금해 주시면 확인 후 순차 발송합니다.</p>'
+        : payIcon(false) +
+          '<h1>주문 전송에 실패했습니다</h1>' +
+          '<p>주문 내용은 아래에 그대로 남아 있습니다. <strong>전화 또는 문자(' + ORDER.phone + ')</strong>로 주문번호 <strong>' + esc(order.orderNo) + '</strong>를 알려 주시면 확인해 드립니다. 아래 계좌로 입금하셔도 됩니다.</p>';
+      var info = '' +
+        '<div class="order-info">' +
+        '  <div class="oi-row"><span>주문번호</span><strong class="order-no">' + esc(order.orderNo) + '</strong></div>' +
+        '  <div class="oi-row"><span>입금할 금액</span><strong>' + won(order.total) + '</strong></div>' +
+        '  <div class="oi-row"><span>받는 분</span><span>' + esc(order.receiver) + ' · ' + esc(order.receiverPhone) + '</span></div>' +
+        '  <div class="oi-row"><span>주소</span><span>(' + esc(order.postcode) + ') ' + esc(order.addr) + ' ' + esc(order.addrDetail) + '</span></div>' +
+        '</div>' +
+        bankBoxHTML(order) +
+        '<div class="box">' +
+        '  <strong>입금 전에 확인해 주세요</strong><br>' +
+        '  · ' + payerCheck + '<br>' +
+        '  · 입금 확인 후 순차 발송합니다.<br>' +
+        '  · 주문 변경·문의: ' + ORDER.phone + '<br>' +
+        '  · 이 화면을 캡처해 두시면 주문번호를 다시 확인하기 편합니다.' +
+        '</div>' +
+        (sent
+          ? '<div class="pay-actions">' +
+            '  <a class="btn btn-primary" href="products.html">쇼핑 계속하기</a>' +
+            '  <a class="btn btn-ghost" href="index.html">홈으로</a>' +
+            '</div>'
+          : '<div class="pay-actions">' +
+            '  <button class="btn btn-primary" type="button" id="btn-retry-order">주문 다시 보내기</button>' +
+            '  <a class="btn btn-ghost" href="tel:' + ORDER.phone.replace(/-/g, '') + '">전화로 알리기</a>' +
+            '</div>' +
+            '<div class="pay-actions" style="margin-top:10px">' +
+            '  <a class="btn btn-quiet" href="products.html">쇼핑 계속하기</a>' +
+            '</div>');
+      guide.innerHTML = head + info;
+
+      var retry = document.getElementById('btn-retry-order');
+      if (retry) retry.addEventListener('click', function () {
+        retry.disabled = true;
+        retry.textContent = '보내는 중…';
+        sendOrder(order).then(function () {
+          order.status = 'sent';
+          order.error = '';
+          saveOrder(order);
+          writeCart([]);
+          paintPayment(order);
+          window.scrollTo(0, 0);
+        }).catch(function (err) {
+          order.error = (err && err.message) ? String(err.message) : '전송 오류';
+          saveOrder(order);
+          retry.disabled = false;
+          retry.textContent = '주문 다시 보내기';
+          alert('전송에 다시 실패했습니다. ' + ORDER.phone + '로 전화나 문자로 알려 주세요.');
+        });
+      });
+    }
+
+    if (box) {
+      box.innerHTML = '' +
+        '<h2>주문 내용</h2>' +
+        '<div class="items">' +
+        order.lines.map(function (l) {
+          return '<div class="item">' +
+            (l.img ? '<img src="' + esc(l.img) + '" alt="">' : '') +
+            '<span class="nm">' + esc(l.name) + '<br><span style="color:#6F675C;font-size:12px">' + esc(l.weight) + ' · ' + l.qty + '개</span></span>' +
+            '<span>' + won(l.line) + '</span></div>';
+        }).join('') +
+        '</div>' +
+        '<div class="row"><span>상품 금액</span><span>' + won(order.sub) + '</span></div>' +
+        '<div class="row"><span>배송비</span><span>' + (order.ship === 0 ? '무료' : won(order.ship)) + '</span></div>' +
+        '<div class="row total"><span>총 입금 금액</span><strong>' + won(order.total) + '</strong></div>' +
+        '<div class="row"><span>주문자</span><span>' + esc(order.orderer) + ' · ' + esc(order.ordererPhone) + '</span></div>' +
+        '<div class="row"><span>입금자명</span><span>' + esc(order.payer) + (order.payer === order.orderer ? '' : ' (주문자와 다름)') + '</span></div>' +
+        (order.memo ? '<div class="row"><span>배송 메모</span><span>' + esc(order.memo) + '</span></div>' : '');
+    }
+  }
+
+  function initPayment() {
+    var guide = document.getElementById('pay-guide');
+    var box = document.getElementById('pay-summary');
+    if (!guide && !box) return;
+    var order = loadOrder();
+    if (!order || !order.lines || !order.lines.length) {
+      if (guide) {
+        guide.innerHTML = '' +
+          '<h1>입금 안내를 표시할 주문이 없습니다</h1>' +
+          '<p>주문서를 작성하시면 이 화면에서 입금 계좌와 주문 내용을 안내해 드립니다.</p>' +
+          '<div class="pay-actions"><a class="btn btn-primary" href="products.html">상품 보기</a></div>';
+      }
+      if (box) box.innerHTML = '';
       return;
     }
-    var t = totals();
-    var order = null;
-    try { order = JSON.parse(window.sessionStorage.getItem('cheongunnarae_order') || 'null'); } catch (e) { order = null; }
-
-    box.innerHTML = '' +
-      '<h2>주문 요약</h2>' +
-      '<div class="items">' +
-         lines.map(function (l) {
-           return '<div class="item">' +
-             '<img src="' + l.img + '" alt="">' +
-             '<span class="nm">' + esc(l.name) + '<br><span style="color:#6F675C;font-size:12px">' + esc(l.weight) + ' · ' + l.qty + '개</span></span>' +
-             '<span>' + won(l.line) + '</span></div>';
-         }).join('') +
-      '</div>' +
-      '<div class="row"><span>상품 금액</span><span>' + won(t.sub) + '</span></div>' +
-      '<div class="row"><span>배송비</span><span>' + (t.ship === 0 ? '무료' : won(t.ship)) + '</span></div>' +
-      '<div class="row total"><span>결제 예정 금액</span><strong>' + won(t.total) + '</strong></div>' +
-      (order && order.receiver ? '<div class="row"><span>받는 분</span><span>' + esc(order.receiver) + '</span></div>' : '');
+    paintPayment(order);
   }
 
   /* ---------------------------------------------------------------

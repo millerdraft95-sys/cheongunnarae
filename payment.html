@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>결제 — 청운나래</title>
+<title>입금 안내 — 청운나래</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="payment">
@@ -38,9 +38,9 @@
 
 <section class="page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="index.html">홈</a> · <a href="cart.html">장바구니</a> · <a href="order.html">주문서</a> · 결제</p>
-    <h1>결제</h1>
-    <p>결제 연동을 준비하고 있습니다.</p>
+    <p class="crumbs"><a href="index.html">홈</a> · <a href="cart.html">장바구니</a> · <a href="order.html">주문서</a> · 입금 안내</p>
+    <h1>입금 안내</h1>
+    <p>주문해 주셔서 감사합니다. 아래 계좌로 입금해 주시면 확인 후 보내 드립니다.</p>
   </div>
 </section>
 
@@ -48,29 +48,10 @@
   <div class="wrap">
     <div class="pay-page">
 
-      <div class="pay-notice">
-        <span class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-            <rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/>
-          </svg>
-        </span>
-        <h1>결제 연동 준비 중입니다</h1>
-        <p>
-          주문서는 정상적으로 작성되었습니다.<br>
-          다만 이 화면은 디자인 확인을 위한 1차 시안으로, <strong>실제 결제는 이루어지지 않았습니다.</strong>
-        </p>
-        <div class="box">
-          <strong>아직 연결되지 않은 것</strong><br>
-          · 카드·계좌이체 등 실제 결제 대행(PG) 연결<br>
-          · 주문 번호 발급과 주문 내역 저장<br>
-          · 재고 차감과 배송 준비 처리<br>
-          <br>
-          결제를 연결하기 전까지는 주문이 접수되지 않으므로, 이 화면에서 결제를 진행하지 마세요.
-        </div>
-        <div class="pay-actions">
-          <a class="btn btn-ghost" href="order.html">주문서로 돌아가기</a>
-          <a class="btn btn-primary" href="products.html">쇼핑 계속하기</a>
-        </div>
+      <div class="pay-notice" id="pay-guide">
+        <!-- app.js가 주문번호·입금 금액·계좌를 채운다 -->
+        <h1>주문 내역을 불러오는 중입니다</h1>
+        <p>잠시만 기다려 주세요. 화면이 바뀌지 않으면 고객센터 <a href="tel:01085565061">010-8556-5061</a>로 연락해 주세요.</p>
       </div>
 
       <div class="summary pay-summary" id="pay-summary"><!-- app.js --></div>
