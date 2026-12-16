@@ -1,9 +1,9 @@
 /* =====================================================================
-   청운나래 — 상품 데이터 (50종)
+   청운나래 — 상품 데이터 (76종)
    이 파일 하나만 고치면 index/products/product/cart/order/payment 등
    모든 페이지의 가격·품절 상태가 함께 바뀝니다.
-   관리자 화면(admin.html)은 GitHub API로 이 파일을 통째로 커밋합니다.
-   가격 기준: 스마트스토어(smartstore.naver.com/cwherb) 2026-12-14 확인
+   관리자 화면(admin.html)이 GitHub API로 이 파일을 통째로 커밋합니다.
+   가격 기준: 청운나래 가격표(농라에프) 78종 2026-12-16
    ===================================================================== */
 window.CW_PRODUCTS = [
   {
@@ -34,8 +34,93 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "기타한방재료",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "baeksuk",
+        "label": "16가지 기본",
+        "price": 5900,
+        "listPrice": 6500,
+        "meta": "5,900원",
+        "soldOut": false,
+        "name": "16가지 백숙재료",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 3829952823,
+        "prodNo": 3823368346
+      },
+      {
+        "id": "f2124831",
+        "label": "슬라이스 엄나무 170g",
+        "price": 6500,
+        "listPrice": null,
+        "meta": "6,500원",
+        "soldOut": false,
+        "name": "슬라이스 엄나무 백숙(170g내외)",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 2124831,
+        "prodNo": 2124831
+      },
+      {
+        "id": "f2124832",
+        "label": "가시 엄나무 170g",
+        "price": 7500,
+        "listPrice": null,
+        "meta": "7,500원",
+        "soldOut": false,
+        "name": "가시 엄나무 백숙(170g내외)",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 2124832,
+        "prodNo": 2124832
+      },
+      {
+        "id": "f2123149",
+        "label": "건인삼 5g 추가",
+        "price": 7800,
+        "listPrice": null,
+        "meta": "7,800원",
+        "soldOut": false,
+        "name": "16가지 백숙 + 건인삼 5g",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 2123149,
+        "prodNo": 2123149
+      },
+      {
+        "id": "f2124829",
+        "label": "상황버섯 5g 추가",
+        "price": 8100,
+        "listPrice": null,
+        "meta": "8,100원",
+        "soldOut": false,
+        "name": "16가지 백숙 + 상황버섯 5g",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 2124829,
+        "prodNo": 2124829
+      },
+      {
+        "id": "f2123150",
+        "label": "건인삼 10g 추가",
+        "price": 9500,
+        "listPrice": null,
+        "meta": "9,500원",
+        "soldOut": false,
+        "name": "16가지 백숙 + 건인삼 10g",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 2123150,
+        "prodNo": 2123150
+      },
+      {
+        "id": "f2124830",
+        "label": "상황버섯 10g 추가",
+        "price": 9800,
+        "listPrice": null,
+        "meta": "9,800원",
+        "soldOut": false,
+        "name": "16가지 백숙 + 상황버섯 10g",
+        "img": "assets/img/baeksuk.png",
+        "storeNo": 2124830,
+        "prodNo": 2124830
+      }
+    ],
+    "groupName": "16가지 백숙 구성"
   },
   {
     "id": "p13470488411",
@@ -125,7 +210,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 수제 쌍화차 재료 세트 150g 직접 끓이는 원물 쌍화차약재 10가지 구성",
     "cat": "쌍화차재료",
     "weight": "150g",
-    "price": 9900,
+    "price": 9000,
     "listPrice": 11000,
     "img": "assets/img/ssanghwa150.png",
     "gallery": [
@@ -153,9 +238,9 @@ window.CW_PRODUCTS = [
       {
         "id": "ssanghwa80",
         "label": "80g",
-        "price": 5900,
+        "price": 5500,
         "listPrice": 6000,
-        "meta": "5,900원",
+        "meta": "5,500원",
         "soldOut": false,
         "name": "수제 쌍화차 재료 80g",
         "img": "assets/detail/crop-ssanghwa.jpg",
@@ -165,9 +250,9 @@ window.CW_PRODUCTS = [
       {
         "id": "ssanghwa150",
         "label": "150g",
-        "price": 9900,
+        "price": 9000,
         "listPrice": 11000,
-        "meta": "9,900원",
+        "meta": "9,000원",
         "soldOut": false,
         "name": "수제 쌍화차 재료 150g",
         "img": "assets/img/ssanghwa150.png",
@@ -176,15 +261,27 @@ window.CW_PRODUCTS = [
       },
       {
         "id": "p7731941273",
-        "label": "4팩",
-        "price": 36900,
+        "label": "150g × 4팩",
+        "price": 35000,
         "listPrice": 40000,
-        "meta": "36,900원",
+        "meta": "35,000원",
         "soldOut": false,
-        "name": "쌍화차 재료 4팩 세트",
+        "name": "쌍화차 기본팩 大 4팩",
         "img": "assets/img/p7694724160-1.png",
         "storeNo": 7731941273,
         "prodNo": 7694724160
+      },
+      {
+        "id": "f2124841",
+        "label": "80g × 7팩",
+        "price": 36000,
+        "listPrice": null,
+        "meta": "36,000원",
+        "soldOut": false,
+        "name": "쌍화차 미니팩 小 7팩",
+        "img": "assets/img/ssanghwa150.png",
+        "storeNo": 2124841,
+        "prodNo": 2124841
       },
       {
         "id": "p12757012837",
@@ -225,14 +322,39 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "기타차",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "p13374130674",
+        "label": "200g",
+        "price": 6500,
+        "listPrice": 7000,
+        "meta": "6,500원",
+        "soldOut": false,
+        "name": "볶은 쥐눈이콩차 200g",
+        "img": "assets/img/p13315307930-1.png",
+        "storeNo": 13374130674,
+        "prodNo": 13315307930
+      },
+      {
+        "id": "f2085234",
+        "label": "500g",
+        "price": 11000,
+        "listPrice": null,
+        "meta": "11,000원",
+        "soldOut": false,
+        "name": "세척해 갓 구운 쥐눈이콩차 500g",
+        "img": "assets/img/p13315307930-1.png",
+        "storeNo": 2085234,
+        "prodNo": 2085234
+      }
+    ],
+    "groupName": "쥐눈이콩차 중량"
   },
   {
     "id": "p6722178955",
     "storeNo": 6722178955,
     "prodNo": 6690162422,
-    "name": "국산 황기 100g",
+    "name": "통황기 100g",
     "storeName": "국산 황기 100g 삼계탕 백숙재료",
     "cat": "백숙재료",
     "weight": "100g",
@@ -252,8 +374,33 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "황기",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "p6722178955",
+        "label": "100g",
+        "price": 4900,
+        "listPrice": 4900,
+        "meta": "4,900원",
+        "soldOut": false,
+        "name": "통황기 100g",
+        "img": "assets/img/p6690162422-1.png",
+        "storeNo": 6722178955,
+        "prodNo": 6690162422
+      },
+      {
+        "id": "f2085945",
+        "label": "슬라이스황기 100g",
+        "price": 5500,
+        "listPrice": null,
+        "meta": "5,500원",
+        "soldOut": false,
+        "name": "슬라이스황기 100g",
+        "img": "assets/img/p6690162422-1.png",
+        "storeNo": 2085945,
+        "prodNo": 2085945
+      }
+    ],
+    "groupName": "황기 구성"
   },
   {
     "id": "p4122987256",
@@ -279,33 +426,6 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "기타한방재료",
-    "options": [],
-    "groupName": ""
-  },
-  {
-    "id": "p3955701050",
-    "storeNo": 3955701050,
-    "prodNo": 3948712011,
-    "name": "환절기 미니팩 10개입",
-    "storeName": "작두콩차 도라지 맥문동 블렌딩 물대용차 미니팩 10개입",
-    "cat": "곡물차",
-    "weight": "10개입",
-    "price": 23900,
-    "listPrice": 25000,
-    "img": "assets/img/p3948712011-1.png",
-    "gallery": [
-      "assets/img/p3948712011-1.png"
-    ],
-    "badge": "",
-    "tagline": "매일 마시는 물처럼 구수하게 볶았습니다",
-    "desc": "국산 원물을 여러 번 씻어 속까지 익히는 방식으로 볶았습니다. 물을 붓기만 해도 구수하게 우러납니다.",
-    "origin": "국산",
-    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
-    "detail": [
-      "assets/img/p3948712011-1.png"
-    ],
-    "soldOut": false,
-    "storeCat": "작두콩차",
     "options": [],
     "groupName": ""
   },
@@ -452,7 +572,7 @@ window.CW_PRODUCTS = [
     "storeName": "볶은 여주차 200g, 1개",
     "cat": "약재차",
     "weight": "200g",
-    "price": 10900,
+    "price": 10000,
     "listPrice": 11000,
     "img": "assets/img/p13295109379-1.png",
     "gallery": [
@@ -486,14 +606,26 @@ window.CW_PRODUCTS = [
       {
         "id": "p13353871560",
         "label": "200g",
-        "price": 10900,
+        "price": 10000,
         "listPrice": 11000,
-        "meta": "10,900원",
+        "meta": "10,000원",
         "soldOut": false,
         "name": "볶은 여주차 200g",
         "img": "assets/img/p13295109379-1.png",
         "storeNo": 13353871560,
         "prodNo": 13295109379
+      },
+      {
+        "id": "f2104560",
+        "label": "400g",
+        "price": 19000,
+        "listPrice": null,
+        "meta": "19,000원",
+        "soldOut": false,
+        "name": "볶은 여주차 400g",
+        "img": "assets/img/p13295109379-1.png",
+        "storeNo": 2104560,
+        "prodNo": 2104560
       },
       {
         "id": "p6966837603",
@@ -518,7 +650,7 @@ window.CW_PRODUCTS = [
     "storeName": "대를 이어온 정직함 국산 볶은 둥굴레차 300g, 1개",
     "cat": "곡물차",
     "weight": "300g",
-    "price": 8800,
+    "price": 8000,
     "listPrice": 9000,
     "img": "assets/img/dunggulle.jpg",
     "gallery": [
@@ -544,9 +676,9 @@ window.CW_PRODUCTS = [
       {
         "id": "dunggulle",
         "label": "300g",
-        "price": 8800,
+        "price": 8000,
         "listPrice": 9000,
-        "meta": "8,800원",
+        "meta": "8,000원",
         "soldOut": false,
         "name": "볶은 둥굴레차 300g",
         "img": "assets/img/dunggulle.jpg",
@@ -556,9 +688,9 @@ window.CW_PRODUCTS = [
       {
         "id": "p13328191253",
         "label": "1kg",
-        "price": 25900,
+        "price": 22000,
         "listPrice": 28000,
-        "meta": "25,900원",
+        "meta": "22,000원",
         "soldOut": false,
         "name": "볶은 둥굴레차 1kg",
         "img": "assets/img/p13269503193-1.png",
@@ -669,7 +801,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 직접재배 볶은 돼지감자차 300g, 1개",
     "cat": "곡물차",
     "weight": "300g",
-    "price": 6900,
+    "price": 6000,
     "listPrice": 7000,
     "img": "assets/img/dwaejigamja.png",
     "gallery": [
@@ -695,14 +827,26 @@ window.CW_PRODUCTS = [
       {
         "id": "dwaejigamja",
         "label": "300g",
-        "price": 6900,
+        "price": 6000,
         "listPrice": 7000,
-        "meta": "6,900원",
+        "meta": "6,000원",
         "soldOut": false,
         "name": "볶은 돼지감자차 300g",
         "img": "assets/img/dwaejigamja.png",
         "storeNo": 9444377000,
         "prodNo": 9400035252
+      },
+      {
+        "id": "f611255",
+        "label": "1kg",
+        "price": 15900,
+        "listPrice": null,
+        "meta": "15,900원",
+        "soldOut": false,
+        "name": "볶은 돼지감자차 1kg",
+        "img": "assets/img/dwaejigamja.png",
+        "storeNo": 611255,
+        "prodNo": 611255
       },
       {
         "id": "p13639237534",
@@ -762,11 +906,11 @@ window.CW_PRODUCTS = [
     "id": "p6571413008",
     "storeNo": 6571413008,
     "prodNo": 6540079860,
-    "name": "환절기 미니팩 35g×5",
+    "name": "환절기 미니팩 35g",
     "storeName": "청운나래 작두콩 6종 약재 블렌딩 환절기 미니팩 35g, 5개",
     "cat": "곡물차",
     "weight": "35g × 5",
-    "price": 12900,
+    "price": 10000,
     "listPrice": 15000,
     "img": "assets/img/p6540079860-1.png",
     "gallery": [
@@ -782,8 +926,33 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "작두콩차",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "p6571413008",
+        "label": "35g×5개 (175g)",
+        "price": 10000,
+        "listPrice": 15000,
+        "meta": "10,000원",
+        "soldOut": false,
+        "name": "환절기 미니팩 35g×5개",
+        "img": "assets/img/p6540079860-1.png",
+        "storeNo": 6571413008,
+        "prodNo": 6540079860
+      },
+      {
+        "id": "p3955701050",
+        "label": "35g×10개 (350g)",
+        "price": 19000,
+        "listPrice": 25000,
+        "meta": "19,000원",
+        "soldOut": false,
+        "name": "환절기 미니팩 35g×10개",
+        "img": "assets/img/p3948712011-1.png",
+        "storeNo": 3955701050,
+        "prodNo": 3948712011
+      }
+    ],
+    "groupName": "환절기 미니팩 수량"
   },
   {
     "id": "p6497325791",
@@ -826,9 +995,9 @@ window.CW_PRODUCTS = [
       {
         "id": "p6245891321",
         "label": "200g",
-        "price": 15500,
+        "price": 12000,
         "listPrice": 16000,
-        "meta": "15,500원",
+        "meta": "12,000원",
         "soldOut": false,
         "name": "볶은 작두콩알차 200g",
         "img": "assets/img/p6216242517-1.png",
@@ -873,7 +1042,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 백숙재료 21가지 대용량 210g 4+1 삼계탕재료 오리백숙 약재",
     "cat": "백숙재료",
     "weight": "210g",
-    "price": 10800,
+    "price": 10500,
     "listPrice": 14000,
     "img": "assets/img/p5668039008-1.jpg",
     "gallery": [
@@ -889,8 +1058,69 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "기타한방재료",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "p5693267337",
+        "label": "21가지 기본",
+        "price": 10500,
+        "listPrice": 14000,
+        "meta": "10,500원",
+        "soldOut": false,
+        "name": "21가지 백숙재료 210g",
+        "img": "assets/img/p5668039008-1.jpg",
+        "storeNo": 5693267337,
+        "prodNo": 5668039008
+      },
+      {
+        "id": "f2124834",
+        "label": "건인삼 5g 추가",
+        "price": 12400,
+        "listPrice": null,
+        "meta": "12,400원",
+        "soldOut": false,
+        "name": "21가지 백숙 + 건인삼 5g",
+        "img": "assets/img/p5668039008-1.jpg",
+        "storeNo": 2124834,
+        "prodNo": 2124834
+      },
+      {
+        "id": "f2124836",
+        "label": "상황버섯 5g 추가",
+        "price": 12700,
+        "listPrice": null,
+        "meta": "12,700원",
+        "soldOut": false,
+        "name": "21가지 백숙 + 상황버섯 5g",
+        "img": "assets/img/p5668039008-1.jpg",
+        "storeNo": 2124836,
+        "prodNo": 2124836
+      },
+      {
+        "id": "f2124835",
+        "label": "건인삼 10g 추가",
+        "price": 14100,
+        "listPrice": null,
+        "meta": "14,100원",
+        "soldOut": false,
+        "name": "21가지 백숙 + 건인삼 10g",
+        "img": "assets/img/p5668039008-1.jpg",
+        "storeNo": 2124835,
+        "prodNo": 2124835
+      },
+      {
+        "id": "f2124837",
+        "label": "상황버섯 10g 추가",
+        "price": 14400,
+        "listPrice": null,
+        "meta": "14,400원",
+        "soldOut": false,
+        "name": "21가지 백숙 + 상황버섯 10g",
+        "img": "assets/img/p5668039008-1.jpg",
+        "storeNo": 2124837,
+        "prodNo": 2124837
+      }
+    ],
+    "groupName": "21가지 백숙 구성"
   },
   {
     "id": "p5381742082",
@@ -900,7 +1130,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 유근피 300g 느릅나무껍질차 유근피차 원물",
     "cat": "약재차",
     "weight": "300g",
-    "price": 14900,
+    "price": 13000,
     "listPrice": null,
     "img": "assets/img/p5359909248-1.png",
     "gallery": [
@@ -921,9 +1151,9 @@ window.CW_PRODUCTS = [
       {
         "id": "p5381742082",
         "label": "300g",
-        "price": 14900,
+        "price": 13000,
         "listPrice": null,
-        "meta": "14,900원",
+        "meta": "13,000원",
         "soldOut": false,
         "name": "유근피 300g",
         "img": "assets/img/p5359909248-1.png",
@@ -949,11 +1179,11 @@ window.CW_PRODUCTS = [
     "id": "p5267135640",
     "storeNo": 5267135640,
     "prodNo": 5246551105,
-    "name": "헛개나무 300g",
+    "name": "헛개나무 슬라이스 300g",
     "storeName": "헛개나무 국내산 300g",
     "cat": "약재차",
     "weight": "300g",
-    "price": 3300,
+    "price": 3000,
     "listPrice": 3500,
     "img": "assets/img/p5246551105-1.jpg",
     "gallery": [
@@ -1050,8 +1280,33 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "기타차",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "f2087994",
+        "label": "200g",
+        "price": 7000,
+        "listPrice": null,
+        "meta": "7,000원",
+        "soldOut": false,
+        "name": "볶은 우엉차 200g",
+        "img": "assets/img/p4695669629-1.jpg",
+        "storeNo": 2087994,
+        "prodNo": 2087994
+      },
+      {
+        "id": "p4707682687",
+        "label": "200g × 2",
+        "price": 15700,
+        "listPrice": 16000,
+        "meta": "15,700원",
+        "soldOut": false,
+        "name": "볶은 우엉차 200g×2",
+        "img": "assets/img/p4695669629-1.jpg",
+        "storeNo": 4707682687,
+        "prodNo": 4695669629
+      }
+    ],
+    "groupName": "우엉차 중량"
   },
   {
     "id": "bori",
@@ -1061,7 +1316,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 볶은보리차 1kg 압력으로 쪄서 볶은 구수한 보리차 대용량 물대용차",
     "cat": "곡물차",
     "weight": "1kg",
-    "price": 7900,
+    "price": 7000,
     "listPrice": 8500,
     "img": "assets/img/bori.png",
     "gallery": [
@@ -1099,14 +1354,26 @@ window.CW_PRODUCTS = [
       {
         "id": "bori",
         "label": "1kg",
-        "price": 7900,
+        "price": 7000,
         "listPrice": 8500,
-        "meta": "7,900원",
+        "meta": "7,000원",
         "soldOut": false,
         "name": "볶은 보리차 1kg",
         "img": "assets/img/bori.png",
         "storeNo": 4612732965,
         "prodNo": 4602238200
+      },
+      {
+        "id": "f611257",
+        "label": "2kg",
+        "price": 13000,
+        "listPrice": null,
+        "meta": "13,000원",
+        "soldOut": false,
+        "name": "볶은 보리차 2kg",
+        "img": "assets/img/bori.png",
+        "storeNo": 611257,
+        "prodNo": 611257
       },
       {
         "id": "p13328799398",
@@ -1343,11 +1610,11 @@ window.CW_PRODUCTS = [
     "id": "p3791862432",
     "storeNo": 3791862432,
     "prodNo": 3785393085,
-    "name": "오가목 300g",
+    "name": "오가목가지 300g",
     "storeName": "오가목 300g 오가피 가지 국산",
     "cat": "약재차",
     "weight": "300g",
-    "price": 3900,
+    "price": 3000,
     "listPrice": 5000,
     "img": "assets/img/p3785393085-1.jpg",
     "gallery": [
@@ -1374,7 +1641,7 @@ window.CW_PRODUCTS = [
     "storeName": "구수한 볶은 맥문동차 밀양산 200g",
     "cat": "약재차",
     "weight": "200g",
-    "price": 33900,
+    "price": 31000,
     "listPrice": null,
     "img": "assets/detail/crop-maekmundong.jpg",
     "gallery": [
@@ -1394,8 +1661,33 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "기타차",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "f2085249",
+        "label": "100g",
+        "price": 16000,
+        "listPrice": null,
+        "meta": "16,000원",
+        "soldOut": false,
+        "name": "볶은 맥문동차 100g",
+        "img": "assets/detail/crop-maekmundong.jpg",
+        "storeNo": 2085249,
+        "prodNo": 2085249
+      },
+      {
+        "id": "maekmundong",
+        "label": "200g",
+        "price": 31000,
+        "listPrice": null,
+        "meta": "31,000원",
+        "soldOut": false,
+        "name": "볶은 맥문동차 200g",
+        "img": "assets/detail/crop-maekmundong.jpg",
+        "storeNo": 3776221294,
+        "prodNo": 3769792700
+      }
+    ],
+    "groupName": "맥문동차 중량"
   },
   {
     "id": "p3139908973",
@@ -1421,8 +1713,33 @@ window.CW_PRODUCTS = [
     ],
     "soldOut": false,
     "storeCat": "오미자(추정)",
-    "options": [],
-    "groupName": ""
+    "options": [
+      {
+        "id": "f2108197",
+        "label": "150g",
+        "price": 12000,
+        "listPrice": null,
+        "meta": "12,000원",
+        "soldOut": false,
+        "name": "건오미자 150g",
+        "img": "assets/img/p3135249218-1.jpg",
+        "storeNo": 2108197,
+        "prodNo": 2108197
+      },
+      {
+        "id": "p3139908973",
+        "label": "200g",
+        "price": 16800,
+        "listPrice": 17000,
+        "meta": "16,800원",
+        "soldOut": false,
+        "name": "건오미자 200g",
+        "img": "assets/img/p3135249218-1.jpg",
+        "storeNo": 3139908973,
+        "prodNo": 3135249218
+      }
+    ],
+    "groupName": "건오미자 중량"
   },
   {
     "id": "p3082185516",
@@ -1459,7 +1776,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 볶은 작두콩차 작두콩 물대용차 청운나래 200g, 1개",
     "cat": "곡물차",
     "weight": "200g",
-    "price": 8900,
+    "price": 8500,
     "listPrice": 9000,
     "img": "assets/img/jakdukong.png",
     "gallery": [
@@ -1497,9 +1814,9 @@ window.CW_PRODUCTS = [
       {
         "id": "jakdukong",
         "label": "200g",
-        "price": 8900,
+        "price": 8500,
         "listPrice": 9000,
-        "meta": "8,900원",
+        "meta": "8,500원",
         "soldOut": false,
         "name": "볶은 작두콩차 200g",
         "img": "assets/img/jakdukong.png",
@@ -1508,12 +1825,12 @@ window.CW_PRODUCTS = [
       },
       {
         "id": "p12254363280",
-        "label": "500g × 2",
-        "price": 42000,
+        "label": "1kg (500g × 2팩)",
+        "price": 39000,
         "listPrice": 45000,
-        "meta": "42,000원",
+        "meta": "39,000원",
         "soldOut": false,
-        "name": "볶은 작두콩차 500g×2",
+        "name": "볶은 작두콩차 1kg (500g×2팩)",
         "img": "assets/img/p12198505911-1.png",
         "storeNo": 12254363280,
         "prodNo": 12198505911
@@ -1552,11 +1869,11 @@ window.CW_PRODUCTS = [
     "id": "p2973399528",
     "storeNo": 2973399528,
     "prodNo": 2969124904,
-    "name": "쇠무릎(우슬) 300g",
+    "name": "건우슬(쇠무릎) 300g",
     "storeName": "청운나래 국산 쇠무릎 건우슬 300g 경북영주 저온건조",
     "cat": "약재차",
     "weight": "300g",
-    "price": 11900,
+    "price": 12000,
     "listPrice": 13000,
     "img": "assets/img/p2969124904-1.png",
     "gallery": [
@@ -1637,7 +1954,7 @@ window.CW_PRODUCTS = [
     "storeName": "국산 찰옥수수차 1kg 압력으로 쪄 볶은 구수한 옥수수차",
     "cat": "곡물차",
     "weight": "1kg",
-    "price": 8900,
+    "price": 8000,
     "listPrice": 10000,
     "img": "assets/detail/crop-chalog.jpg",
     "gallery": [
@@ -1675,9 +1992,9 @@ window.CW_PRODUCTS = [
       {
         "id": "chalog",
         "label": "1kg",
-        "price": 8900,
+        "price": 8000,
         "listPrice": 10000,
-        "meta": "8,900원",
+        "meta": "8,000원",
         "soldOut": false,
         "name": "찰옥수수차 1kg",
         "img": "assets/detail/crop-chalog.jpg",
@@ -1695,6 +2012,18 @@ window.CW_PRODUCTS = [
         "img": "assets/img/p13269127724-1.jpg",
         "storeNo": 13327814324,
         "prodNo": 13269127724
+      },
+      {
+        "id": "f611265",
+        "label": "3kg",
+        "price": 22000,
+        "listPrice": null,
+        "meta": "22,000원",
+        "soldOut": false,
+        "name": "찰옥수수차 3kg",
+        "img": "assets/detail/crop-chalog.jpg",
+        "storeNo": 611265,
+        "prodNo": 611265
       }
     ],
     "groupName": "찰옥수수차 중량"
@@ -1778,5 +2107,888 @@ window.CW_PRODUCTS = [
       }
     ],
     "groupName": "황기(피황기) 중량"
+  },
+  {
+    "id": "f2085235",
+    "storeNo": 2085235,
+    "prodNo": 2085235,
+    "name": "옥차세트-실) 찰옥수수차 500g + 보리차 500g",
+    "storeName": "(옥차세트-실) 찰옥수수차 500g + 보리차 500g",
+    "cat": "세트·선물",
+    "weight": "총 1kg",
+    "price": 7900,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-sil.jpg",
+    "gallery": [
+      "assets/img/set-okcha-sil.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수차와 보리차를 담은 실속 세트",
+    "desc": "찰옥수수차 500g과 보리차 500g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-sil.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f2085236",
+    "storeNo": 2085236,
+    "prodNo": 2085236,
+    "name": "옥차세트-속) 찰옥수수차 500g + 보리차 500g + 둥굴레차 200g",
+    "storeName": "(옥차세트-속) 찰옥수수차 500g + 보리차 500g + 둥굴레차200g",
+    "cat": "세트·선물",
+    "weight": "총 1.2kg",
+    "price": 12900,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-sok.jpg",
+    "gallery": [
+      "assets/img/set-okcha-sok.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수·보리·둥굴레 세 가지 차",
+    "desc": "찰옥수수차 500g, 보리차 500g, 둥굴레차 200g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-sok.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f2085232",
+    "storeNo": 2085232,
+    "prodNo": 2085232,
+    "name": "옥차세트-찰) 찰옥수수차 1kg + 보리차 1kg",
+    "storeName": "(옥차세트-찰) 찰옥수수차 1kg + 보리차 1kg",
+    "cat": "세트·선물",
+    "weight": "총 2kg",
+    "price": 13000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-chal.jpg",
+    "gallery": [
+      "assets/img/set-okcha-chal.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수차와 보리차를 넉넉하게",
+    "desc": "찰옥수수차 1kg과 보리차 1kg으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-chal.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611274",
+    "storeNo": 611274,
+    "prodNo": 611274,
+    "name": "옥차세트-옥) 찰옥수수 1kg + 둥굴레 300g",
+    "storeName": "옥차셋트-옥) 찰옥수수1kg + 둥굴레300g",
+    "cat": "세트·선물",
+    "weight": "총 1.3kg",
+    "price": 14000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-ok.jpg",
+    "gallery": [
+      "assets/img/set-okcha-ok.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수차와 둥굴레차의 조합",
+    "desc": "찰옥수수 1kg과 둥굴레 300g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-ok.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611275",
+    "storeNo": 611275,
+    "prodNo": 611275,
+    "name": "옥차세트-수) 찰옥수수 1kg + 보리 1kg + 둥굴레 150g",
+    "storeName": "옥차셋트-수)찰옥수수1kg + 보리1kg+둥굴레150g",
+    "cat": "세트·선물",
+    "weight": "총 2.15kg",
+    "price": 18000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-su.jpg",
+    "gallery": [
+      "assets/img/set-okcha-su.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수·보리·둥굴레 대용량 구성",
+    "desc": "찰옥수수 1kg, 보리 1kg, 둥굴레 150g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-su.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611214",
+    "storeNo": 611214,
+    "prodNo": 611214,
+    "name": "작두콩세트-새) 작두콩 200g + 작두콩알 200g",
+    "storeName": "(작두콩셋트-새) 작두콩200g + 작두콩알200g",
+    "cat": "세트·선물",
+    "weight": "총 400g",
+    "price": 20000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-sae.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-sae.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "badge": "",
+    "tagline": "작두콩과 작두콩알을 함께",
+    "desc": "작두콩 200g과 작두콩알 200g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-sae.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611216",
+    "storeNo": 611216,
+    "prodNo": 611216,
+    "name": "작두콩세트-두) 작두콩 400g + 작두콩알 100g + 유근피 100g + 둥굴레 300g",
+    "storeName": "(작두콩셋트-두) 작두콩400g + 작두콩알100g+ 유근피100g +둥굴레300g",
+    "cat": "세트·선물",
+    "weight": "총 900g",
+    "price": 36000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-du.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-du.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p5359909248-1.png",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "작두콩·유근피·둥굴레 구성",
+    "desc": "작두콩 400g, 작두콩알 100g, 유근피 100g, 둥굴레 300g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-du.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p5359909248-1.png",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611221",
+    "storeNo": 611221,
+    "prodNo": 611221,
+    "name": "작두콩세트-작) 작두콩 400g + 작두콩알 200g + 둥굴레 300g",
+    "storeName": "(작두콩셋트-작) 작두콩400g + 작두콩알200g + 둥굴레300g",
+    "cat": "세트·선물",
+    "weight": "총 900g",
+    "price": 36000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-jak.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-jak.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "작두콩·작두콩알·둥굴레 구성",
+    "desc": "작두콩 400g, 작두콩알 200g, 둥굴레 300g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-jak.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611218",
+    "storeNo": 611218,
+    "prodNo": 611218,
+    "name": "작두콩세트-콩) 작두콩 400g + 작두콩알 200g + 찰옥수수 1kg",
+    "storeName": "(작두콩셋트-콩) 작두콩400g +작두콩알200g +찰옥수수1kg",
+    "cat": "세트·선물",
+    "weight": "총 1.6kg",
+    "price": 37000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-kong.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-kong.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/detail/crop-chalog.jpg"
+    ],
+    "badge": "",
+    "tagline": "작두콩과 찰옥수수를 함께",
+    "desc": "작두콩 400g, 작두콩알 200g, 찰옥수수 1kg으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-kong.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/detail/crop-chalog.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611284",
+    "storeNo": 611284,
+    "prodNo": 611284,
+    "name": "옥차세트-꼬) 찰옥수수차 2kg + 둥굴레차 1kg",
+    "storeName": "옥차셋트-꼬)찰옥수수2kg + 둥굴레1kg",
+    "cat": "세트·선물",
+    "weight": "총 3kg",
+    "price": 37000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-kko.jpg",
+    "gallery": [
+      "assets/img/set-okcha-kko.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수차와 둥굴레차 대용량 세트",
+    "desc": "찰옥수수차 2kg과 둥굴레차 1kg으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-kko.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611277",
+    "storeNo": 611277,
+    "prodNo": 611277,
+    "name": "옥차세트-복) 찰옥수수 1kg + 둥굴레 300g + 보리 1kg + 작두콩 200g + 작두콩알 100g",
+    "storeName": "옥차셋트-복)찰옥수수1kg + 둥굴레300g + 보리1kg +작두콩200g+작두콩알100g",
+    "cat": "세트·선물",
+    "weight": "총 2.6kg",
+    "price": 37000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-bok.jpg",
+    "gallery": [
+      "assets/img/set-okcha-bok.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "badge": "",
+    "tagline": "다섯 가지 차를 한 번에 담은 세트",
+    "desc": "찰옥수수 1kg, 둥굴레 300g, 보리 1kg, 작두콩 200g, 작두콩알 100g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-bok.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611217",
+    "storeNo": 611217,
+    "prodNo": 611217,
+    "name": "작두콩세트-둥) 작두콩 600g + 둥굴레 600g",
+    "storeName": "(작두콩셋트-둥) 작두콩600g+둥굴레600g",
+    "cat": "세트·선물",
+    "weight": "총 1.2kg",
+    "price": 38000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-dung.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-dung.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "작두콩과 둥굴레를 넉넉하게",
+    "desc": "작두콩 600g과 둥굴레 600g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-dung.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611213",
+    "storeNo": 611213,
+    "prodNo": 611213,
+    "name": "작두콩세트-코) 작두콩 400g + 작두콩알 200g + 건유근피 200g",
+    "storeName": "(작두콩셋트-코) 작두콩400g +작두콩알200g + 건유근피200g",
+    "cat": "세트·선물",
+    "weight": "총 800g",
+    "price": 38000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-ko.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-ko.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p5359909248-1.png"
+    ],
+    "badge": "",
+    "tagline": "작두콩과 건유근피 구성",
+    "desc": "작두콩 400g, 작두콩알 200g, 건유근피 200g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-ko.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p5359909248-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611285",
+    "storeNo": 611285,
+    "prodNo": 611285,
+    "name": "옥차세트-순) 보리차 3kg + 둥굴레차 1kg",
+    "storeName": "옥차셋트-순)보리3kg + 둥굴레1kg",
+    "cat": "세트·선물",
+    "weight": "총 4kg",
+    "price": 41000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-sun.jpg",
+    "gallery": [
+      "assets/img/set-okcha-sun.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "보리차와 둥굴레차 대용량 세트",
+    "desc": "보리 3kg과 둥굴레 1kg으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-sun.jpg",
+      "assets/detail/crop-bori.jpg",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611232",
+    "storeNo": 611232,
+    "prodNo": 611232,
+    "name": "작두콩세트-환) 작두콩 200g + 작두콩알 50g + 맥문동차 100g + 건도라지 100g + 둥굴레 100g + 건유근피 100g",
+    "storeName": "(작두콩셋트-환) 작두콩200g+작두콩알50g+맥문동차100g+건도라지100g+둥굴레100g+건유근피100g",
+    "cat": "세트·선물",
+    "weight": "총 650g",
+    "price": 42000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-hwan.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-hwan.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p3769792700-1.png",
+      "assets/img/p2996925425-1.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/img/p5359909248-1.png"
+    ],
+    "badge": "",
+    "tagline": "여섯 가지 차와 약재를 모은 세트",
+    "desc": "작두콩 200g, 작두콩알 50g, 맥문동차 100g, 건도라지 100g, 둥굴레 100g, 건유근피 100g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-hwan.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p3769792700-1.png",
+      "assets/img/p2996925425-1.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/img/p5359909248-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611276",
+    "storeNo": 611276,
+    "prodNo": 611276,
+    "name": "옥차세트-요) 찰옥수수 2kg + 둥굴레 600g + 보리 2kg",
+    "storeName": "옥차셋트-요)찰옥수수2kg + 둥굴레600g + 보리2kg",
+    "cat": "세트·선물",
+    "weight": "총 4.6kg",
+    "price": 43000,
+    "listPrice": null,
+    "img": "assets/img/set-okcha-yo.jpg",
+    "gallery": [
+      "assets/img/set-okcha-yo.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/detail/crop-bori.jpg"
+    ],
+    "badge": "",
+    "tagline": "찰옥수수·둥굴레·보리 대용량 세트",
+    "desc": "찰옥수수 2kg, 둥굴레 600g, 보리 2kg으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-okcha-yo.jpg",
+      "assets/detail/crop-chalog.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/detail/crop-bori.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611227",
+    "storeNo": 611227,
+    "prodNo": 611227,
+    "name": "작두콩세트-해) 작두콩 1kg + 작두콩알 100g",
+    "storeName": "(작두콩셋트-해) 작두콩1kg(500g+500g) + 작두콩알100g",
+    "cat": "세트·선물",
+    "weight": "총 1.1kg",
+    "price": 44000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-hae.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-hae.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "badge": "",
+    "tagline": "작두콩 1kg과 작두콩알 100g",
+    "desc": "작두콩 1kg(500g 2팩)과 작두콩알 100g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-hae.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611215",
+    "storeNo": 611215,
+    "prodNo": 611215,
+    "name": "작두콩세트-알) 작두콩 1kg + 작두콩알 200g",
+    "storeName": "(작두콩셋트-알) 작두콩1kg(500g+500g) + 작두콩알200g",
+    "cat": "세트·선물",
+    "weight": "총 1.2kg",
+    "price": 50000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-al.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-al.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "badge": "",
+    "tagline": "작두콩 1kg과 작두콩알 200g",
+    "desc": "작두콩 1kg(500g 2팩)과 작두콩알 200g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-al.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611244",
+    "storeNo": 611244,
+    "prodNo": 611244,
+    "name": "작두콩세트-특) 대용량 할인 세트",
+    "storeName": "대용량할인 추천셋트!! (작두콩셋트-특) 볶은작두콩차 400g+ 볶은 작두콩알차100g+볶은 맥문동 200g + 건도라지차100g +둥굴레300g +유근피300g",
+    "cat": "세트·선물",
+    "weight": "총 1.4kg",
+    "price": 78000,
+    "listPrice": null,
+    "img": "assets/img/set-jakdu-teuk.jpg",
+    "gallery": [
+      "assets/img/set-jakdu-teuk.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p3769792700-1.png",
+      "assets/img/p2996925425-1.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/img/p5359909248-1.png"
+    ],
+    "badge": "",
+    "tagline": "작두콩·맥문동·도라지·둥굴레·유근피 대용량 할인",
+    "desc": "볶은 작두콩차 400g, 볶은 작두콩알차 100g, 볶은 맥문동 200g, 건도라지차 100g, 둥굴레 300g, 유근피 300g으로 구성한 대용량 할인 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-jakdu-teuk.jpg",
+      "assets/detail/crop-jakdukong.jpg",
+      "assets/img/p6216242517-1.png",
+      "assets/img/p3769792700-1.png",
+      "assets/img/p2996925425-1.jpg",
+      "assets/img/dunggulle.jpg",
+      "assets/img/p5359909248-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611290",
+    "storeNo": 611290,
+    "prodNo": 611290,
+    "name": "물) 볶은 돼지감자차 300g + 볶은 여주차 500g + 우엉차 400g",
+    "storeName": "※물) 볶은돼지감자차 300g + 볶은여주차 500g + 우엉차400g",
+    "cat": "세트·선물",
+    "weight": "총 1.2kg",
+    "price": 42000,
+    "listPrice": null,
+    "img": "assets/img/set-mul.jpg",
+    "gallery": [
+      "assets/img/set-mul.jpg",
+      "assets/detail/crop-dwaejigamja.jpg",
+      "assets/img/p13295109379-1.png",
+      "assets/img/p4695669629-1.jpg"
+    ],
+    "badge": "",
+    "tagline": "돼지감자·여주·우엉 물대용차 세트",
+    "desc": "볶은 돼지감자차 300g, 볶은 여주차 500g, 우엉차 400g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-mul.jpg",
+      "assets/detail/crop-dwaejigamja.jpg",
+      "assets/img/p13295109379-1.png",
+      "assets/img/p4695669629-1.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611288",
+    "storeNo": 611288,
+    "prodNo": 611288,
+    "name": "강) 돼지감자 300g + 여주 100g + 둥굴레 300g",
+    "storeName": "강) 돼지감자300g + 여주100g + 둥굴레300g",
+    "cat": "세트·선물",
+    "weight": "총 700g",
+    "price": 18000,
+    "listPrice": null,
+    "img": "assets/img/set-gang.jpg",
+    "gallery": [
+      "assets/img/set-gang.jpg",
+      "assets/detail/crop-dwaejigamja.jpg",
+      "assets/img/p13295109379-1.png",
+      "assets/img/dunggulle.jpg"
+    ],
+    "badge": "",
+    "tagline": "돼지감자·여주·둥굴레 구성",
+    "desc": "돼지감자 300g, 여주 100g, 둥굴레 300g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-gang.jpg",
+      "assets/detail/crop-dwaejigamja.jpg",
+      "assets/img/p13295109379-1.png",
+      "assets/img/dunggulle.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611286",
+    "storeNo": 611286,
+    "prodNo": 611286,
+    "name": "건) 볶은 우엉 400g + 볶은 돼지감자 600g",
+    "storeName": "건) 볶은우엉400g + 볶은돼지감자600g",
+    "cat": "세트·선물",
+    "weight": "총 1kg",
+    "price": 24000,
+    "listPrice": null,
+    "img": "assets/img/set-geon.jpg",
+    "gallery": [
+      "assets/img/set-geon.jpg",
+      "assets/img/p4695669629-1.jpg",
+      "assets/detail/crop-dwaejigamja.jpg"
+    ],
+    "badge": "",
+    "tagline": "우엉과 돼지감자를 함께",
+    "desc": "볶은 우엉 400g과 볶은 돼지감자 600g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-geon.jpg",
+      "assets/img/p4695669629-1.jpg",
+      "assets/detail/crop-dwaejigamja.jpg"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611289",
+    "storeNo": 611289,
+    "prodNo": 611289,
+    "name": "선) 볶은 돼지감자 600g + 볶은 여주 400g",
+    "storeName": "선)볶은돼지감자600g + 볶은여주 400g",
+    "cat": "세트·선물",
+    "weight": "총 1kg",
+    "price": 28000,
+    "listPrice": null,
+    "img": "assets/img/set-seon.jpg",
+    "gallery": [
+      "assets/img/set-seon.jpg",
+      "assets/detail/crop-dwaejigamja.jpg",
+      "assets/img/p13295109379-1.png"
+    ],
+    "badge": "",
+    "tagline": "돼지감자와 여주를 함께",
+    "desc": "볶은 돼지감자 600g과 볶은 여주 400g으로 구성한 세트입니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/set-seon.jpg",
+      "assets/detail/crop-dwaejigamja.jpg",
+      "assets/img/p13295109379-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타차",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f2085946",
+    "storeNo": 2085946,
+    "prodNo": 2085946,
+    "name": "건생강 100g",
+    "storeName": "건생강100g",
+    "cat": "약재차",
+    "weight": "100g",
+    "price": 5900,
+    "listPrice": null,
+    "img": "assets/img/blank.svg",
+    "gallery": [
+      "assets/img/blank.svg"
+    ],
+    "badge": "",
+    "tagline": "차와 탕에 쓰는 말린 생강",
+    "desc": "건조한 생강 100g입니다. 차로 끓이거나 각종 탕·요리에 넣어 드시기 좋습니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [],
+    "soldOut": false,
+    "storeCat": "기타한방재료",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f611248",
+    "storeNo": 611248,
+    "prodNo": 611248,
+    "name": "작두콩알 100g",
+    "storeName": "작두콩알100g",
+    "cat": "약재차",
+    "weight": "100g",
+    "price": 8000,
+    "listPrice": null,
+    "img": "assets/img/p6216242517-1.png",
+    "gallery": [
+      "assets/img/p6216242517-1.png",
+      "assets/img/p6466332595-1.jpg"
+    ],
+    "badge": "",
+    "tagline": "깨끗이 손질한 작두콩알",
+    "desc": "손질한 작두콩알입니다. 차로 끓이거나 탕에 넣어 드시기 좋습니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [
+      "assets/img/p6216242517-1.png"
+    ],
+    "soldOut": false,
+    "storeCat": "기타한방재료",
+    "options": [
+      {
+        "id": "f611248",
+        "label": "100g",
+        "price": 8000,
+        "listPrice": null,
+        "meta": "8,000원",
+        "soldOut": false,
+        "name": "작두콩알 100g",
+        "img": "assets/img/p6216242517-1.png",
+        "storeNo": 611248,
+        "prodNo": 611248
+      },
+      {
+        "id": "f611250",
+        "label": "200g",
+        "price": 14000,
+        "listPrice": null,
+        "meta": "14,000원",
+        "soldOut": false,
+        "name": "작두콩알 200g",
+        "img": "assets/img/p6216242517-1.png",
+        "storeNo": 611250,
+        "prodNo": 611250
+      }
+    ],
+    "groupName": "작두콩알 중량"
+  },
+  {
+    "id": "f2088050",
+    "storeNo": 2088050,
+    "prodNo": 2088050,
+    "name": "헛개열매 300g",
+    "storeName": "헛개열매300g",
+    "cat": "약재차",
+    "weight": "300g",
+    "price": 9900,
+    "listPrice": null,
+    "img": "assets/img/blank.svg",
+    "gallery": [
+      "assets/img/blank.svg"
+    ],
+    "badge": "",
+    "tagline": "헛개나무의 열매를 말려 담았습니다",
+    "desc": "헛개나무 열매를 말린 300g입니다. 차로 끓여 드시기 좋습니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [],
+    "soldOut": false,
+    "storeCat": "기타한방재료",
+    "options": [],
+    "groupName": ""
+  },
+  {
+    "id": "f2088895",
+    "storeNo": 2088895,
+    "prodNo": 2088895,
+    "name": "구기자 150g",
+    "storeName": "구기자150g",
+    "cat": "약재차",
+    "weight": "150g",
+    "price": 13000,
+    "listPrice": null,
+    "img": "assets/img/blank.svg",
+    "gallery": [
+      "assets/img/blank.svg"
+    ],
+    "badge": "",
+    "tagline": "말린 구기자 150g",
+    "desc": "건조한 구기자 150g입니다. 차로 끓이거나 요리·담금에 넣어 드시기 좋습니다.",
+    "origin": "국산",
+    "keep": "직사광선을 피해 서늘하고 건조한 곳에 밀봉 보관",
+    "detail": [],
+    "soldOut": false,
+    "storeCat": "기타한방재료",
+    "options": [],
+    "groupName": ""
   }
 ];
